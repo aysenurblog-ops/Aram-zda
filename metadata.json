@@ -1,0 +1,6 @@
+{
+  "name": "ARAMIZDA — Cinsel Sağlık ve HIV Farkındalık Platformu",
+  "description": "Bazı şeyler aramızda kalmamalı. HIV, CYBE ve cinsel sağlık hakkında doğru bilgiye erişim, mitler ve uzman görüşleri.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
