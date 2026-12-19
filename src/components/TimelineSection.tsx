@@ -65,8 +65,8 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 sm:mb-12">
-          <div className="max-w-3xl">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-10 sm:mb-12">
+          <div className="lg:col-span-7">
             <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#C04A4A] mb-2">
               <History className="w-4 h-4" />
               <span>HIV ve AIDS Tarihçesi</span>
@@ -89,17 +89,31 @@ export const TimelineSection: React.FC<TimelineSectionProps> = ({
             <p className="text-sm sm:text-base text-[#241418]/80 mt-3 leading-relaxed">
               HIV'in tarihi yalnızca tıbbi gelişmelerin değil; toplumsal mücadelelerin, dayanışmanın ve değişen bakış açılarının da tarihidir. İlk vakaların tanımlanmasından günümüzün gelişmiş tedavi yöntemlerine kadar uzanan bu yolculukta pek çok şey değişti.
             </p>
+
+            {mode === 'preview' && onOpenFullPage && (
+              <button
+                onClick={onOpenFullPage}
+                className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#7A1E2B] hover:bg-[#C04A4A] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
+              >
+                <span>Tam Zaman Çizelgesini İncele</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            )}
           </div>
 
-          {mode === 'preview' && onOpenFullPage && (
-            <button
-              onClick={onOpenFullPage}
-              className="self-start lg:self-end inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#7A1E2B] hover:bg-[#C04A4A] text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
-            >
-              <span>Tam Zaman Çizelgesini İncele</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
-          )}
+          <figure className="lg:col-span-5">
+            <div className="rounded-3xl overflow-hidden border-2 border-white shadow-md aspect-video bg-[#F6E9E9]">
+              <img
+                src="/assets/illustrations/aramizda-tarihce.png"
+                alt="HIV ve AIDS tarihindeki bilimsel gelişmeleri ve toplumsal dayanışmayı simgeleyen illüstrasyon"
+                loading="lazy"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <figcaption className="text-[11px] text-[#241418]/60 mt-2 text-right italic">
+              Editoryal illüstrasyon — tarihî arşiv fotoğrafı değildir.
+            </figcaption>
+          </figure>
         </div>
 
         {/* Desktop Interactive Horizontal Timeline */}

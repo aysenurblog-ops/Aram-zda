@@ -165,7 +165,7 @@ export default function App() {
             {/* 5. Uzmanlarla Konuşuyoruz — Video & Yazılı Röportajlar */}
             <ExpertSlider
               onSelectInterview={(item) => {
-                if (!item.isExample || (item.articles && item.articles.length > 0)) {
+                if (item.isEditorialGuide || !item.isExample || (item.articles && item.articles.length > 0)) {
                   setActiveTab('experts');
                   handleExpertSlugChange(item.slug);
                   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -198,33 +198,41 @@ export default function App() {
             {/* 8. Editorial Community Spotlight & Blog/About Previews */}
             <section className="py-16 bg-[#F2F0EC] border-b border-[#E7B0B3]/40">
               <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
-                <div className="bg-white rounded-3xl p-8 sm:p-12 border border-[#E7B0B3]/60 shadow-md flex flex-col md:flex-row items-center justify-between gap-8">
-                  <div className="max-w-xl">
+                <div className="bg-white rounded-3xl overflow-hidden border border-[#E7B0B3]/60 shadow-md grid grid-cols-1 lg:grid-cols-12 items-center">
+                  <div className="lg:col-span-5 aspect-video lg:aspect-auto lg:h-full bg-[#F6E9E9] overflow-hidden">
+                    <img
+                      src="/assets/illustrations/aramizda-dayanisma.png"
+                      alt="Birbirine destek olan insanları simgeleyen dayanışma illüstrasyonu"
+                      loading="lazy"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="lg:col-span-7 p-8 sm:p-10 lg:p-12">
                     <span className="text-xs font-bold uppercase tracking-wider text-[#C04A4A]">
-                      GERÇEK YAŞAMLAR & DAYANIŞMA
+                      HİKÂYELER & DAYANIŞMA
                     </span>
                     <h3 className="font-display text-2xl sm:text-3xl text-[#7A1E2B] mt-1 mb-3">
-                      “Teşhis aldığımda hayatım bitti sanmıştım. Oysa sadece yeni başlamıştı.”
+                      Bilgi paylaşılır, önyargı birlikte aşılır.
                     </h3>
-                    <p className="text-xs sm:text-sm text-[#241418]/75 leading-relaxed">
-                      HIV ile yaşayan bireylerin samimi, yargısız ve güçlendirici deneyimlerini oku; dayanışmanın korkudan nasıl daha güçlü olduğunu gör.
+                    <p className="text-xs sm:text-sm text-[#241418]/75 leading-relaxed mb-6">
+                      HIV ile yaşayan bireylerin deneyimlerini görünür kılan temsili anlatıları, duygusal destek yaklaşımlarını ve güvenli iletişim alanlarını keşfet.
                     </p>
-                  </div>
 
-                  <div className="flex flex-col sm:flex-row items-center gap-3 w-full md:w-auto shrink-0">
-                    <button
-                      onClick={() => handleTabChange('stories')}
-                      className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#7A1E2B] hover:bg-[#C04A4A] text-white text-xs sm:text-sm font-semibold transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer"
-                    >
-                      <Heart className="w-4 h-4 fill-current text-[#F08A5D]" />
-                      <span>Hikâyeleri Oku</span>
-                    </button>
-                    <button
-                      onClick={() => handleTabChange('prevention-test')}
-                      className="w-full sm:w-auto px-5 py-3 rounded-xl border border-[#E7B0B3] hover:bg-[#F6E9E9] text-xs sm:text-sm font-semibold text-[#7A1E2B] transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
-                    >
-                      <span>Anonim Test Noktaları</span>
-                    </button>
+                    <div className="flex flex-col sm:flex-row items-center gap-3">
+                      <button
+                        onClick={() => handleTabChange('stories')}
+                        className="w-full sm:w-auto px-6 py-3 rounded-xl bg-[#7A1E2B] hover:bg-[#C04A4A] text-white text-xs sm:text-sm font-semibold transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer"
+                      >
+                        <Heart className="w-4 h-4 fill-current text-[#F08A5D]" />
+                        <span>Hikâyeler ve Dayanışma</span>
+                      </button>
+                      <button
+                        onClick={() => handleTabChange('prevention-test')}
+                        className="w-full sm:w-auto px-5 py-3 rounded-xl border border-[#E7B0B3] hover:bg-[#F6E9E9] text-xs sm:text-sm font-semibold text-[#7A1E2B] transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+                      >
+                        <span>Anonim Test Noktaları</span>
+                      </button>
+                    </div>
                   </div>
                 </div>
 

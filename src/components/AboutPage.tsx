@@ -125,6 +125,29 @@ export const AboutPage: React.FC = () => {
           </div>
         </div>
 
+        {/* Real Project Team Photo */}
+        <div className="bg-white rounded-3xl overflow-hidden border border-[#E7B0B3]/60 shadow-sm mb-16 grid grid-cols-1 lg:grid-cols-12 items-center">
+          <div className="lg:col-span-7 aspect-[16/10] bg-[#F6E9E9] overflow-hidden">
+            <img
+              src="/assets/aistudio/son_foto_ea030844.JPG"
+              alt="ARAMIZDA ekibi — Üsküdar Üniversitesi VI. Üreme Sağlığı Sergisi ve HIV/AIDS Farkındalığı Sempozyumu"
+              loading="lazy"
+              className="w-full h-full object-cover object-center"
+            />
+          </div>
+          <div className="lg:col-span-5 p-8 sm:p-10">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#C04A4A]">
+              Sahadan Kare
+            </span>
+            <h2 className="font-display text-2xl sm:text-3xl text-[#7A1E2B] mt-2 mb-3">
+              Konuşarak değişen bir topluluk için bir aradayız
+            </h2>
+            <p className="text-xs sm:text-sm text-[#241418]/80 leading-relaxed">
+              Üsküdar Üniversitesi'nde düzenlenen VI. Üreme Sağlığı Sergisi ve HIV/AIDS Farkındalığı Sempozyumu'nda ARAMIZDA projesini öğrenciler ve akademisyenlerle paylaştık.
+            </p>
+          </div>
+        </div>
+
         {/* Anonymous Question Box */}
         <div className="bg-gradient-to-br from-[#7A1E2B] to-[#C04A4A] rounded-3xl p-8 sm:p-12 text-white shadow-xl relative overflow-hidden">
           <div className="max-w-2xl relative z-10">

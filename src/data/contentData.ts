@@ -73,6 +73,7 @@ export interface ExpertInterview {
   keyPoints?: string[];
   transcriptExcerpt?: string;
   isExample: boolean;
+  isEditorialGuide?: boolean;
   youtubeUrl?: string;
   youtubeEmbedUrl?: string;
   youtubeThumbnail?: string;
@@ -181,18 +182,81 @@ export const PUBLICATIONS = {
       'Uzman röportajlarından toplumsal önyargılara, doğru bilinen yanlışlardan sinema ve dizilerde HIV temsiline kadar pek çok konuyu bir araya getirdiğimiz farkındalık dergimiz.',
     pageCount: 16,
     pdfFileName: 'aramızda. Sinemada ve dizilerde HIV.pdf',
-    // Gerçek 16 sayfalık PDF yüklendiğinde bu yolu güncelleyin:
+    // Orijinal 16 sayfalık PDF projeye eklendiğinde bu yolu güncelleyin:
     pdfUrl: '',
-    // PDF'nin gerçek 1. sayfa kapağı ve açık iç sayfa görselleri eklendiğinde:
-    coverImage: '',
-    spreadImage: '',
+    coverImage: '/assets/publications/aramizda-on-kapak.png',
+    leftSpreadImage: '/assets/publications/aramizda-04-hiv-ve-aids.png',
+    rightSpreadImage: '/assets/publications/aramizda-05-mit-mi-gercek-mi.png',
+    previewPages: [
+      {
+        pageNumber: 1,
+        label: 'Ön Kapak',
+        src: '/assets/publications/aramizda-on-kapak.png',
+        alt: 'ARAMIZDA Dergi Sayı 01 / 2027 — Ön Kapak',
+      },
+      {
+        pageNumber: 4,
+        label: 'Sayfa 04 · HIV ve AIDS Arasındaki Fark',
+        src: '/assets/publications/aramizda-04-hiv-ve-aids.png',
+        alt: 'ARAMIZDA Dergi Sayfa 04 — HIV ve AIDS Arasındaki Fark',
+      },
+      {
+        pageNumber: 5,
+        label: 'Sayfa 05 · Mit Mi, Gerçek Mi?',
+        src: '/assets/publications/aramizda-05-mit-mi-gercek-mi.png',
+        alt: 'ARAMIZDA Dergi Sayfa 05 — Mit Mi, Gerçek Mi?',
+      },
+      {
+        pageNumber: 6,
+        label: 'Sayfa 06 · HIV Tanısı ve Tedavi',
+        src: '/assets/publications/aramizda-06-hiv-tanisi-ve-tedavi.png',
+        alt: 'ARAMIZDA Dergi Sayfa 06 — HIV Tanısı ve Tedavi (Uzm. Dr. Pelin İrkören)',
+      },
+      {
+        pageNumber: 7,
+        label: 'Sayfa 07 · Önce İnsan.',
+        src: '/assets/publications/aramizda-07-once-insan.png',
+        alt: 'ARAMIZDA Dergi Sayfa 07 — Önce İnsan.',
+      },
+      {
+        pageNumber: 8,
+        label: 'Sayfa 08 · Önyargıyı Nerede Öğreniyoruz?',
+        src: '/assets/publications/aramizda-08-onyargi.png',
+        alt: 'ARAMIZDA Dergi Sayfa 08 — Önyargıyı Nerede Öğreniyoruz? (Celal Gündoğdu)',
+      },
+      {
+        pageNumber: 9,
+        label: 'Sayfa 09 · Olası Temastan Sonra',
+        src: '/assets/publications/aramizda-09-olasi-temas.png',
+        alt: 'ARAMIZDA Dergi Sayfa 09 — Olası Temastan Sonra',
+      },
+      {
+        pageNumber: 12,
+        label: 'Sayfa 12 · “İyi Ki Anlattın.”',
+        src: '/assets/publications/aramizda-12-iyi-ki-anlattin.png',
+        alt: 'ARAMIZDA Dergi Sayfa 12 — İyi Ki Anlattın.',
+      },
+      {
+        pageNumber: 13,
+        label: 'Sayfa 13 · Ekranda HIV Temsilleri',
+        src: '/assets/publications/aramizda-13-ekranda-hiv.png',
+        alt: 'ARAMIZDA Dergi Sayfa 13 — Ekranda HIV Temsilleri',
+      },
+      {
+        pageNumber: 16,
+        label: 'Arka Kapak',
+        src: '/assets/publications/aramizda-arka-kapak.png',
+        alt: 'ARAMIZDA Dergi Sayı 01 / 2027 — Arka Kapak',
+      },
+    ],
   },
   brochure: {
     id: 'aramizda-brosur',
     title: 'ARAMIZDA Broşür',
     description:
       'HIV hakkında temel bilgilere hızlı ve kolay bir şekilde ulaşmayı sağlayan, anlaşılır ve kapsayıcı bir bilgilendirme rehberi.',
-    image: '',
+    image: '/assets/publications/aramizda-brosur.png',
+    downloadFileName: 'ARAMIZDA_Brosur.png',
   },
 };
 
@@ -208,6 +272,7 @@ export interface LivingStory {
   keyMessage: string;
   readTime: string;
   tag: string;
+  isIllustrative?: boolean;
 }
 
 export interface BlogPost {
@@ -219,6 +284,8 @@ export interface BlogPost {
   date: string;
   author: string;
   authorRole: string;
+  coverImage?: string;
+  coverAlt?: string;
   excerpt: string;
   content: string[];
   sources: string[];
@@ -850,127 +917,230 @@ Son olarak şunu söylemek istiyorum: HIV hakkında konuşmak, yalnızca HIV ile
     }
   },
   {
-    id: "exp-1",
-    slug: "doc-dr-selin-erdem",
-    name: "Doç. Dr. Selin Erdem",
-    title: "Enfeksiyon Hastalıkları ve Klinik Mikrobiyoloji Uzmanı",
-    institution: "Üniversite Hastanesi Enfeksiyon Anabilim Dalı",
+    id: "guide-bb",
+    slug: "bb-bilgilendirme-rehberi",
+    name: "ARAMIZDA Editoryal Ekip",
+    title: "Bilimsel Kaynak Derlemesi",
     category: "enfeksiyon",
-    categoryLabel: "Enfeksiyon Hastalıkları",
-    interviewTitle: "B=B Devrimi: Neden Korku Değil, Bilim Kazanmalı?",
-    duration: "14 dk",
-    coverImage: "/src/assets/images/expert_infectious_dr_1792501315252.jpg",
-    summary: "HIV tedavisindeki son 20 yıllık devrimsel gelişmeler, kanda saptanamayan virüs seviyesinin bulaşmayı nasıl sıfırladığı ve toplumdaki gereksiz panik algısının nasıl aşılacağı üzerine derinlikli bir konuşma.",
+    categoryLabel: "B=B ve Bilimsel Bilgi",
+    contentType: "Editoryal Bilgilendirme",
+    interviewTitle: "B=B İlkesi: Belirlenemeyen = Bulaştırmayan Neden Önemli?",
+    coverImage: "/assets/illustrations/aramizda-bb.png",
+    summary: "Düzenli antiretroviral tedavi ile viral yükün baskılanmasının cinsel yolla bulaşmayı nasıl önlediğini ve toplumsal önyargıların neden bilgiyle dönüşmesi gerektiğini özetleyen bilgilendirme rehberi.",
     keyPoints: [
-      "Günde tek bir tablet ile viral yük 1-3 ay içinde baskılanabilir.",
-      "B=B prensibi (Belirlenemeyen = Bulaştırmayan) tüm uluslararası tıp cemiyetlerince onaylanmıştır.",
-      "Damgalama (stigma), test yaptırmayı ve erken tanıyı engelleyen en büyük etkendir."
+      "Düzenli tedavi altında viral yükün kalıcı olarak belirlenemeyen düzeye inmesi cinsel yolla bulaşmayı önler.",
+      "B=B (Belirlenemeyen = Bulaştırmayan) ilkesi uluslararası sağlık kuruluşları ve geniş ölçekli klinik araştırmalarla doğrulanmıştır.",
+      "Damgalama (stigma), bireylerin test yaptırmasını ve erken tedaviye erişimini geciktiren en önemli engellerdendir."
     ],
-    transcriptExcerpt: "Halk arasında HIV dendiğinde hala 1980'lerin filmlerindeki görüntüler akla geliyor. Oysa 2026 yılındayız. Bugün HIV, diyabet veya tansiyon gibi kontrol edilebilen, yaşam süresini ve kalitesini kısıtlamayan kronik bir durumdur...",
-    isExample: true
+    articles: [
+      {
+        id: "art-guide-bb",
+        title: "B=B İlkesi: Belirlenemeyen = Bulaştırmayan",
+        categoryLabel: "B=B ve Bilimsel Bilgi",
+        contentType: "Editoryal Bilgilendirme",
+        spotText: "Uluslararası bilimsel araştırmaların ortaya koyduğu B=B gerçeği, HIV ile yaşayan bireylerin yaşam kalitesi ve toplumsal algının dönüşümü açısından kritik bir dönüm noktasıdır.",
+        author: "ARAMIZDA Editoryal Ekip",
+        readTime: "3 dk",
+        sections: [
+          {
+            paragraphs: [
+              "Antiretroviral tedaviler (ART) sayesinde HIV günümüzde düzenli takip altında yönetilebilen kronik bir sağlık durumudur. Tedavisini düzenli sürdüren ve kanındaki viral yükü belirlenemeyen düzeyde tutan bireyler HIV'i cinsel yolla partnerlerine bulaştırmaz.",
+              "Dünya Sağlık Örgütü (DSÖ), UNAIDS ve The Lancet'te yayımlanan PARTNER çalışmaları bu bilimsel gerçeği açık biçimde ortaya koymuştur. B=B bilgisinin toplumda doğru anlaşılması, hem korku ve yanlış bilgileri azaltır hem de test yaptırmaya yönelik çekincelerin kırılmasına katkı sağlar."
+            ]
+          },
+          {
+            heading: "Neleri Aklımızda Tutmalıyız?",
+            paragraphs: [
+              "Belirlenemeyen viral yüke ulaşma süresi kişiden kişiye değişiklik gösterebilir ve düzenli hekim takibi gerektirir. B=B ilkesi HIV'in cinsel yolla aktarımını kapsar; diğer cinsel yolla bulaşan enfeksiyonlara karşı kondom kullanımı koruyucu olmaya devam eder."
+            ]
+          }
+        ],
+        disclaimer: "Bu sayfa, doğrulanmamış bir uzman röportajı değil; uluslararası bilimsel kaynaklar temel alınarak hazırlanmış ARAMIZDA editoryal bilgilendirme içeriğidir. Bireysel tıbbi değerlendirme için bir Enfeksiyon Hastalıkları uzmanına başvurunuz."
+      }
+    ],
+    isExample: false,
+    isEditorialGuide: true
   },
   {
-    id: "exp-2",
-    slug: "uzm-psk-caner-aydin",
-    name: "Uzm. Psk. Caner Aydın",
-    title: "Klinik Psikolog & Cinsel Sağlık Danışmanı",
-    institution: "Cinsel Sağlık ve Psikolojik Danışmanlık Ağı",
+    id: "guide-psikoloji",
+    slug: "psikoloji-ve-dayanisma-rehberi",
+    name: "ARAMIZDA Editoryal Ekip",
+    title: "Bilimsel Kaynak Derlemesi",
     category: "psikoloji",
     categoryLabel: "Psikoloji & Dayanışma",
-    interviewTitle: "Tanı Sonrası Duygusal Süreç: Suçluluktan Güçlenmeye",
-    duration: "18 dk",
-    coverImage: "/src/assets/images/community_dialogue_warm_1792501315887.jpg",
-    summary: "HIV tanısı alan kişilerin ilk yaşadığı şok, yalnızlık hissi ve kendini suçlama döngüsünün nasıl kırılacağı; aileye ve partnerlere açılma süreçleri üzerine rehber niteliğinde görüşler.",
+    contentType: "Editoryal Bilgilendirme",
+    interviewTitle: "Psikoloji ve Dayanışma: Tanı Sürecinde Duygusal Destek",
+    coverImage: "/assets/illustrations/aramizda-psikoloji.png",
+    summary: "Tanı sonrasında ortaya çıkabilen kaygı, yalnızlık ve damgalanma korkusuyla baş etmede doğru bilginin, psikolojik desteğin ve akran dayanışmasının rolü üzerine bilgilendirme içeriği.",
     keyPoints: [
-      "Tanı anındaki ilk duygu genelde yanlış bilgi kaynaklı felaketleştirme senaryolarıdır.",
-      "Psikolojik destek ve akran danışmanlığı kabullenme sürecini 3 kat hızlandırır.",
-      "Cinsellik ve ilişkiler tanıdan sonra bitmez; tam aksine bilinçli ve güvenli biçimde devam eder."
+      "Tanı anındaki kaygı çoğu zaman geçmişten gelen yanlış bilgiler ve toplumsal önyargılarla ilişkilidir.",
+      "Güvenilir psikolojik destek ve akran dayanışması, uyum ve iyilik hâlini güçlendirmede önemli bir yere sahiptir.",
+      "HIV statüsü bireyin kimliğini, ilişkilerini veya gelecek planlarını tek başına belirlemez."
     ],
-    transcriptExcerpt: "Danışanlarım ilk odaya girdiklerinde 'Hayatım bitti mi?' diye soruyorlar. Onlara verdiğim ilk yanıt şu: 'Hayır, hayatın bitmedi; sadece yeni bir sağlık rutinini yönetmeyi öğreneceğin bir döneme adım atıyorsun.' Bilgi korkunun en etkili panzehiridir...",
-    isExample: true
+    articles: [
+      {
+        id: "art-guide-psikoloji",
+        title: "Psikoloji ve Dayanışma: Yalnız Hissetmemek",
+        categoryLabel: "Psikoloji & Dayanışma",
+        contentType: "Editoryal Bilgilendirme",
+        spotText: "HIV ile ilgili zorlukların önemli bir bölümü tıbbi süreçten değil, toplumsal sessizlik ve önyargıların yarattığı duygusal yükten kaynaklanır.",
+        author: "ARAMIZDA Editoryal Ekip",
+        readTime: "3 dk",
+        sections: [
+          {
+            paragraphs: [
+              "HIV tanısı alan bireyler ilk dönemde şok, belirsizlik, kaygı veya paylaşma korkusu yaşayabilir. Bu duyguların temelinde çoğunlukla güncel tıbbi gerçeklerin yeterince bilinmemesi ve toplumda süregelen damgalayıcı ifadeler yer alır.",
+              "Yargısız ve güvenli bir iletişim alanı, kişinin sağlık durumunu kime, ne zaman ve nasıl paylaşacağına kendi rızasıyla karar vermesini destekler. Ruh sağlığı uzmanlarıyla görüşmek ve hak temelli sivil toplum kuruluşlarının akran destek ağlarından yararlanmak süreci daha yönetilebilir kılar."
+            ]
+          },
+          {
+            heading: "Destekleyici Bir Dil Neden Önemlidir?",
+            paragraphs: [
+              "Çevredeki kişilerin empatik, sakin ve etiketleyici olmayan bir dil kullanması hem psikolojik iyilik hâlini korur hem de tedaviye uyumu ve sağlık hizmetlerine düzenli katılımı güçlendirir."
+            ]
+          }
+        ],
+        disclaimer: "Bu içerik herhangi bir kişiye atfedilmemiş bir ARAMIZDA editoryal bilgilendirme metnidir. Duygusal destek veya psikolojik danışmanlık ihtiyacı için ruh sağlığı uzmanlarına ve ilgili destek ağlarına başvurabilirsiniz."
+      }
+    ],
+    isExample: false,
+    isEditorialGuide: true
   },
   {
-    id: "exp-3",
-    slug: "av-deniz-kutlu",
-    name: "Av. Deniz Kutlu",
-    title: "İnsan Hakları ve Sağlık Hukuku Uzmanı",
-    institution: "Hasta Hakları ve Eşitlik Hukuk Bürosu",
+    id: "guide-haklar",
+    slug: "insan-haklari-ve-saglik-hukuku-rehberi",
+    name: "ARAMIZDA Editoryal Ekip",
+    title: "Haklar ve Mevzuat Derlemesi",
     category: "hukuk",
-    categoryLabel: "Hukuk & Haklar",
-    interviewTitle: "İş Yaşamında ve Sağlık Kuruluşlarında HIV ve Ayrımcılık Yasağı",
-    duration: "12 dk",
-    coverImage: "/src/assets/images/campaign_awareness_art_1792501315233.jpg",
-    summary: "İşe girişlerde zorunlu HIV testi dayatması yasal mıdır? Sağlık personelinin gizlilik yükümlülüğü nedir? HIV pozitif bireylerin yasal hakları ve maruz kaldıkları ayrımcılığa karşı hukuk yolları.",
+    categoryLabel: "İnsan Hakları & Sağlık Hukuku",
+    contentType: "Editoryal Bilgilendirme",
+    interviewTitle: "İnsan Hakları ve Sağlık Hukuku: Mahremiyet ve Eşitlik",
+    coverImage: "/assets/illustrations/aramizda-haklar.png",
+    summary: "HIV ile yaşayan bireylerin sağlık hizmetlerine erişimi, kişisel sağlık verilerinin gizliliği ve çalışma yaşamında ayrımcılık yasağına ilişkin temel hak çerçevesi.",
     keyPoints: [
-      "İş Kanunu ve KVKK kapsamında işe alımlarda rıza dışı HIV testi talep edilemez.",
-      "Sağlık çalışanlarının teşhisi başkalarıyla paylaşması TCK madde 136 uyarınca suçtur.",
-      "HIV statüsü gerekçe gösterilerek işten çıkarılma haksız ve geçersiz fesihtir."
+      "Sağlık verileri özel nitelikli kişisel verilerdir ve gizlilik ilkesi kapsamında korunur.",
+      "İşe alım ve çalışma yaşamında kişinin rızası ve hukuki gereklilik olmadan HIV testi dayatılamaz.",
+      "HIV statüsü sağlık hizmetine, eğitime veya toplumsal yaşama eşit erişimin önünde engel oluşturamaz."
     ],
-    transcriptExcerpt: "Türkiye'de en çok karşılaşılan sorunlardan biri, iş yerlerinin sağlık raporu adı altında gizlice HIV taraması yapmasıdır. Bu hem Anayasal özel hayatın gizliliğine hem de ulusal sağlık mevzuatına açıkça aykırıdır...",
-    isExample: true
+    articles: [
+      {
+        id: "art-guide-haklar",
+        title: "İnsan Hakları ve Sağlık Hukuku Çerçevesinde HIV",
+        categoryLabel: "İnsan Hakları & Sağlık Hukuku",
+        contentType: "Editoryal Bilgilendirme",
+        spotText: "Sağlık durumuna ilişkin gizlilik ve ayrımcılıktan korunma hakkı, herkes için geçerli temel insan hakları arasındadır.",
+        author: "ARAMIZDA Editoryal Ekip",
+        readTime: "3 dk",
+        sections: [
+          {
+            paragraphs: [
+              "Türkiye Cumhuriyeti Anayasası özel hayatın gizliliğini ve kişisel dokunulmazlığı güvence altına alır. Sağlık durumu bilgisi özel nitelikli kişisel veri niteliğindedir ve hukuki istisnalar dışında üçüncü kişilerle veya işverenlerle paylaşılamaz.",
+              "Genel mesleklerde HIV statüsünün işe engel oluşturduğuna dair bilimsel bir dayanak yoktur. Sağlık kuruluşlarında ise standart enfeksiyon kontrol önlemleri tüm hastalara eşit şekilde uygulanmalıdır; HIV statüsü gerekçesiyle hizmet reddi kabul edilemez."
+            ]
+          },
+          {
+            heading: "Hak İhlali Durumunda Başvuru Kanalları",
+            paragraphs: [
+              "Ayrımcılık veya gizlilik ihlali şüphesinde bireyler Türkiye İnsan Hakları ve Eşitlik Kurumu (TİHEK), hasta hakları birimleri, baroların ilgili komisyonları veya hak temelli sivil toplum kuruluşlarından hukuki bilgilendirme talep edebilir."
+            ]
+          }
+        ],
+        disclaimer: "Bu sayfa genel bilgilendirme amaçlı bir ARAMIZDA editoryal rehberidir; somut hukuki danışmanlık yerine geçmez. Özel durumunuz için bir avukata veya yetkili kurumlara başvurunuz."
+      }
+    ],
+    isExample: false,
+    isEditorialGuide: true
   },
   {
-    id: "exp-4",
-    slug: "dr-meric-yalcin",
-    name: "Dr. Meriç Yalçın",
-    title: "Halk Sağlığı Uzmanı & Gençlik Sağlığı Koordinatörü",
-    institution: "Genç Cinsel Sağlık Bilgi Platformu",
+    id: "guide-halk-sagligi",
+    slug: "halk-sagligi-ve-korunma-rehberi",
+    name: "ARAMIZDA Editoryal Ekip",
+    title: "Bilimsel Kaynak Derlemesi",
     category: "danismanlik",
-    categoryLabel: "Korunma & PrEP/PEP",
-    interviewTitle: "Modern Korunma Araçları: PrEP ve PEP Nasıl Kullanılır?",
-    duration: "16 dk",
-    coverImage: "/src/assets/images/aramizda_hero_editorial_1792501314310.jpg",
-    summary: "Pre-Exposure Prophylaxis (PrEP) ve Post-Exposure Prophylaxis (PEP) arasındaki farklar, Türkiye'deki erişim yolları ve kondom ile birlikte kombine korunma stratejisi.",
+    categoryLabel: "Halk Sağlığı & Korunma",
+    contentType: "Editoryal Bilgilendirme",
+    interviewTitle: "Halk Sağlığı ve Gençlik: Korunma Yöntemleri ve Test Erişimi",
+    coverImage: "/assets/illustrations/aramizda-genclik.png",
+    summary: "Kondom kullanımı, temas öncesi (PrEP) ve temas sonrası (PEP) korunma yaklaşımları ile genç dostu anonim test hizmetlerine dair genel halk sağlığı özeti.",
     keyPoints: [
-      "PrEP, HIV bulaşma riski yüksek olan dönemlerde düzenli kullanılan koruyucu tedavidir.",
-      "PEP acil durum frenidir; şüpheli temastan sonraki ilk 72 saatte acil servislere başvurulmalıdır.",
-      "Kondom sadece HIV'i değil, diğer tüm cinsel yolla bulaşan enfeksiyonları (HPV, Sifiliz vb.) da engeller."
+      "Düzenli kondom kullanımı HIV'in yanı sıra pek çok cinsel yolla bulaşan enfeksiyona karşı koruma sağlar.",
+      "PEP, olası riskli temasın ardından ilk 72 saat içinde hekim değerlendirmesiyle başlanan acil korunma yöntemidir.",
+      "PrEP, HIV edinme olasılığını azaltmaya yönelik temas öncesi korunma yaklaşımıdır."
     ],
-    transcriptExcerpt: "Cinsel sağlık yalnızca hastalıklardan kaçınmak değil; kişinin bedenine, sınırlarına ve haz hakkına saygı duyarak bilinçli kararlar alabilmesidir. PrEP ve PEP bu özgürlüğün bilimsel güvencesidir...",
-    isExample: true
+    articles: [
+      {
+        id: "art-guide-halk-sagligi",
+        title: "Halk Sağlığı Perspektifinden Korunma ve Test",
+        categoryLabel: "Halk Sağlığı & Korunma",
+        contentType: "Editoryal Bilgilendirme",
+        spotText: "Kapsamlı cinsel sağlık bilgisi, erişilebilir korunma araçları ve yargısız test ortamları gençlerin ve toplumun genel sağlığını güçlendirir.",
+        author: "ARAMIZDA Editoryal Ekip",
+        readTime: "3 dk",
+        sections: [
+          {
+            paragraphs: [
+              "Korunma yöntemleri tek bir araçla sınırlı değildir. Kondom, doğru ve düzenli kullanıldığında hem HIV hem de diğer cinsel yolla bulaşan enfeksiyonlara karşı etkili bir bariyer sunar.",
+              "Tıbbi korunma seçenekleri arasında yer alan PrEP (temas öncesi profilaksi) ve PEP (temas sonrası profilaksi) ise risk değerlendirmesi çerçevesinde hekim takibiyle kullanılan bilimsel yöntemlerdir. Olası bir temas durumunda vakit kaybetmeden sağlık kuruluşuna başvurmak önemlidir."
+            ]
+          },
+          {
+            heading: "Anonim ve Ücretsiz Test",
+            paragraphs: [
+              "Düzenli test yaptırmak bireysel sağlığın olağan bir parçasıdır. Türkiye'de belirli belediyelerin Gönüllü Danışmanlık ve Test Merkezleri (GDTM) anonim ve ücretsiz hizmet sunarken, devlet hastanelerinin enfeksiyon hastalıkları polikliniklerinde de test yaptırılabilir."
+            ]
+          }
+        ],
+        disclaimer: "Bu içerik doğrulanmamış bir uzman röportajı değil, ARAMIZDA editoryal ekibinin kamuya açık halk sağlığı kaynaklarından derlediği bilgilendirme rehberidir. Tıbbi öneri ve reçete için hekiminize danışınız."
+      }
+    ],
+    isExample: false,
+    isEditorialGuide: true
   }
 ];
 
-// 3. HİKÂYELER (Gerçek deneyimler, anonimleştirilmiş, açık rıza ve hassasiyet ilkeleriyle)
+// 3. HİKÂYELER (Temsili editoryal anlatılar — onaylanmış gerçek tanıklıklar eklendiğinde güncellenir)
 export const LIVING_STORIES: LivingStory[] = [
   {
     id: "story-1",
-    pseudonym: "Mert",
+    pseudonym: "Temsili Anlatı 01",
     age: 26,
     diagnosisYears: 4,
     location: "İstanbul",
-    title: "Teşhis Masasında Başlayan Hayatım",
-    excerpt: "22 yaşımdayken o zarfı açtığımda dünya başıma yıkıldı sanmıştım. Bugün her sabah tek bir hap alıp spora gidiyorum, mimarlık yapıyorum ve 3 yıldır süren harika bir ilişkim var.",
-    fullStory: "İlk test sonucum 'pozitif' geldiğinde odadaki her şeyin sesi kısıldı sandım. Aklıma gelen ilk şey, 'Ben şimdi ne yapacağım, kimseyle evlenemeyecek miyim, erken mi öleceğim?' oldu. Çünkü okulda bize HIV hakkında öğretilen tek şey korkutucu uyarılardı.\n\nDoktorum bana oturup sakin bir ses tonuyla B=B gerçeğini anlattı. 'Mert, bu bir ölüm fermanı değil. Günlük tansiyon ilacı gibi bir ilaç alacaksın ve virüs kanında tespit edilemeyecek düzeye inecek. Kimseye de bulaştıramayacaksın.' dedi.\n\nİlacıma başladım. 2. ayın sonunda viral yüküm 'Belirlenemeyen' seviyeye indi. Şu an partnerimle açık, dürüst ve güvende bir ilişki yaşıyoruz. Aramızda kalmamalı çünkü suskunluk önyargıyı, önyargı ise korkuyu besliyor.",
-    keyMessage: "Korktuğumuz şey virüs değil, insanların bilgisizliğidir.",
-    readTime: "4 dk okuma",
-    tag: "B=B ve İlişkiler"
+    title: "Teşhis Sonrası Bilgiyle Güçlenmek",
+    excerpt: "Tanı anındaki belirsizliği doğru bilgiyle aşan ve düzenli tedaviyle gündelik yaşamını, işini ve ilişkilerini sürdüren genç bir yetişkinin temsili deneyimi.",
+    fullStory: "Bu metin, HIV tanısı sonrasında yaşanan yaygın duygusal ve toplumsal süreçleri aktarmak üzere hazırlanmış temsili bir editoryal anlatıdır.\n\nİlk test sonucu pozitif geldiğinde birçok kişi geçmişten gelen korkular ve yanlış bilgiler nedeniyle hayatının tamamen değişeceği kaygısına kapılabilir. Oysa hekimle kurulan açık iletişim ve B=B (Belirlenemeyen = Bulaştırmayan) gibi güncel bilimsel gerçekler bu kaygıyı hafifletebilir.\n\nDüzenli tedavi ve takip altında yaşam beklentisi genel nüfusla benzerlik gösterir; kişi eğitimine, iş yaşamına, arkadaşlıklarına ve ilişkilerine devam edebilir.",
+    keyMessage: "Bilgi, belirsizliğin ve toplumsal önyargıların yarattığı korkuyu azaltır.",
+    readTime: "3 dk okuma",
+    tag: "Temsili Senaryo · B=B ve İlişkiler",
+    isIllustrative: true
   },
   {
     id: "story-2",
-    pseudonym: "Ece",
+    pseudonym: "Temsili Anlatı 02",
     age: 29,
     diagnosisYears: 2,
     location: "Ankara",
-    title: "Anne Olma Hayalim ve Sağlıklı Bebeğim",
-    excerpt: "Pozitif olduğumu öğrendiğimde en çok anne olamayacağım diye ağlamıştım. 6 ay önce kızımı kucağıma aldım; o tamamen sağlıklı ve negatif.",
-    fullStory: "Biyolog olarak bilime hep inandım ama söz konusu kendi bedeniniz olunca korkular mantığın önüne geçebiliyor. Eşimle evlenmeden önce test yaptırdığımızda benim sonucum reaktif çıktı.\n\nİlk soru 'Çocuk sahibi olamayacak mıyız?' oldu. Hekimimiz bize modern doğum ve gebelik protokollerini anlattı. Hamileliğim boyunca düzenli kontrollerimi yaptırdım, viral yüküm sıfır seviyesindeydi. Bebeğim doğduğunda koruyucu şurubunu aldı ve yapılan tüm PCR testleri negatif çıktı.\n\nBugün kızım kucağımda uyurken geriye dönüp baktığımda, o günlerde hissettiğim o ağır kederin sadece toplumsal bir yanılsama olduğunu anlıyorum. Kadınların cinsel sağlığı konuşulmadığı için bu kadar yalnızlaştırılıyoruz.",
-    keyMessage: "Doğru tedaviyle HIV anne olmayı veya sağlıklı bir aile kurmayı engellemez.",
-    readTime: "5 dk okuma",
-    tag: "Aile ve Ebeveynlik"
+    title: "Ebeveynlik Hakkı ve Sağlıklı Gebelik Süreci",
+    excerpt: "HIV ile yaşayan kadınların gebelik, doğum ve üreme sağlığı hizmetlerinden eşit biçimde yararlanma haklarını ele alan temsili bir senaryo.",
+    fullStory: "Bu metin, HIV ile yaşayan bireylerin aile kurma ve üreme haklarına dair doğru bilgiyi görünür kılmak amacıyla hazırlanmış temsili bir editoryal anlatıdır.\n\nToplumda HIV ile yaşayan kadınların anne olma hakkı sıklıkla önyargılarla sorgulanır. Ancak günümüzde düzenli antiretroviral tedavi ve uygun hekim takibiyle gebelik ve doğum süreçlerinde anneden bebeğe geçiş önlenebilmektedir.\n\nÖnemli olan, bireylerin yargılanmadan sağlık hizmetine erişebilmesi ve kendi bedenleri hakkında bilimsel bilgiye dayalı karar alabilmesidir.",
+    keyMessage: "Uygun tedavi ve düzenli takip altında HIV, aile kurmanın önünde bir engel değildir.",
+    readTime: "3 dk okuma",
+    tag: "Temsili Senaryo · Aile ve Ebeveynlik",
+    isIllustrative: true
   },
   {
     id: "story-3",
-    pseudonym: "Arda",
+    pseudonym: "Temsili Anlatı 03",
     age: 24,
     diagnosisYears: 1,
     location: "İzmir",
-    title: "Akran Dayanışması: Yalnız Değilmişim",
-    excerpt: "Üniversitede okurken anonim test merkezine gitmiştim. Teşhis aldığımda beni ayağa kaldıran şey bir dernekteki akran danışmanının bir fincan çay eşliğindeki sohbeti oldu.",
-    fullStory: "Test sonucumu Şişli'deki anonim merkezden aldım. Kimliğimi vermemiştim, bana bir kod verilmişti. Sonuç reaktif çıkınca oradaki psikolog ve akran danışmanı benimle 1 saat konuştu.\n\nBenzer yaşta bir gencin karşıma geçip 'Ben de 5 yıldır bu durumla yaşıyorum, bak buradayım, gülüyorum, çalışıyorum' demesi dünyadaki tüm tıp makalelerinden daha hızlı iyileştirdi ruhumu.\n\nŞimdi ben de gençlik kulüplerinde cinsel sağlık oturumları düzenliyorum. Gençler soru sormaktan utanmamalı. Kondom taşımak ayıp değil; test yaptırmak cesaret göstergesidir.",
-    keyMessage: "Dayanışma, en az ilaçlar kadar hayati bir şifadır.",
+    title: "Akran Dayanışması ve Güvenli Alanın Gücü",
+    excerpt: "Anonim test süreci ve yargısız danışmanlık ortamlarının yalnızlık hissini nasıl azalttığını anlatan temsili bir editoryal anlatı.",
+    fullStory: "Bu metin, akran desteğinin ve güvenli alanların önemini vurgulamak amacıyla oluşturulmuş temsili bir editoryal anlatıdır.\n\nTest yaptırma kararını çoğu zaman hastalık korkusundan çok çevresel yargılanma endişesi geciktirir. Kimlik bilgisi paylaşmadan başvurulabilen anonim test merkezleri ve empatik danışmanlık süreçleri bu engelin aşılmasına yardımcı olur.\n\nBenzer deneyimlerden geçmiş bireylerin oluşturduğu dayanışma ağları, kişinin kendini yalnız hissetmemesini ve doğru bilgiye güvenle ulaşmasını sağlar.",
+    keyMessage: "Dayanışma ve yargısız dinleme, yalnızlık hissini dönüştürür.",
     readTime: "3 dk okuma",
-    tag: "Gençlik & Dayanışma"
+    tag: "Temsili Senaryo · Gençlik & Dayanışma",
+    isIllustrative: true
   }
 ];
 
@@ -1032,8 +1202,10 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "HIV ve AIDS",
     readTime: "5 dk okuma",
     date: "12 Mart 2026",
-    author: "Dr. Selin Erdem",
-    authorRole: "Enfeksiyon Hastalıkları Uzmanı",
+    author: "ARAMIZDA Editoryal Ekip",
+    authorRole: "Bilimsel Kaynak Derlemesi",
+    coverImage: "/assets/illustrations/aramizda-bb.png",
+    coverAlt: "B=B (Belirlenemeyen = Bulaştırmayan) kavramını anlatan ARAMIZDA illüstrasyonu",
     featured: true,
     excerpt: "PARTNER çalışmalarından bu yana tıp dünyasında kabul gören B=B gerçeği, HIV ile yaşayanların ilişkilerini, aile planlamasını ve toplum algısını kökten dönüştürdü.",
     content: [
@@ -1054,8 +1226,10 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "Cinsel Sağlık",
     readTime: "4 dk okuma",
     date: "28 Şubat 2026",
-    author: "Dr. Meriç Yalçın",
-    authorRole: "Halk Sağlığı Uzmanı",
+    author: "ARAMIZDA Editoryal Ekip",
+    authorRole: "Bilimsel Kaynak Derlemesi",
+    coverImage: "/assets/illustrations/aramizda-pep-korunma.png",
+    coverAlt: "Korunma yöntemleri, kondom, PrEP ve 72 saatlik PEP sürecini temsil eden illüstrasyon",
     excerpt: "Kondom yırtıldı, kaydı ya da korunmasız bir cinsel temas gerçekleşti. Panik yapmak yerine zamanla yarışmak gerek: Temas Sonrası Profilaksi (PEP) nedir ve nasıl alınır?",
     content: [
       "Cinsel yaşamda kazalar veya beklenmeyen durumlar yaşanabilir. Burada en kritik kural: Korkudan donup kalmak yerine hızlıca harekete geçmektir.",
@@ -1077,6 +1251,8 @@ export const BLOG_POSTS: BlogPost[] = [
     date: "15 Şubat 2026",
     author: "ARAMIZDA Editoryal Ekip",
     authorRole: "İçerik Kurulu",
+    coverImage: "/assets/illustrations/aramizda-mit-gercek.png",
+    coverAlt: "HIV hakkında yaygın yanlışları ve bilimsel doğruları anlatan illüstrasyon",
     excerpt: "Sivrisinek sokması, ortak tuvalet, öpüşme ve tırnak makası... Kulaktan kulağa yayılan ve gereksiz anksiyete yaratan efsaneleri tıp bilimiyle çürütüyoruz.",
     content: [
       "Mit 1: HIV öpüşmekle bulaşır. Gerçek: Tükürükte bulaşa yol açabilecek miktarda virüs bulunmaz. Tükürükteki enzimler virüsü etkisizleştirir.",
@@ -1096,8 +1272,10 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "Toplumsal Önyargılar",
     readTime: "4 dk okuma",
     date: "02 Şubat 2026",
-    author: "Uzm. Psk. Caner Aydın",
-    authorRole: "Klinik Psikolog",
+    author: "ARAMIZDA Editoryal Ekip",
+    authorRole: "Dil ve Farkındalık Kurulu",
+    coverImage: "/assets/illustrations/aramizda-damgalama.png",
+    coverAlt: "Damgalamanın dilini ve önyargıların dönüşümünü simgeleyen illüstrasyon",
     excerpt: "Kelimeler sadece dünyayı tarif etmez, onu inşa eder. Bir bireyi bir virüsle etiketlemek yerine insan odaklı dil kullanmak neden hayatidir?",
     content: [
       "Tıbbi terminolojide bir insanı bir hastalığın sıfatı haline getirmek (örneğin 'AIDS'li' demek) kişiyi virüsten ibaret görmek demektir.",
@@ -1116,8 +1294,10 @@ export const BLOG_POSTS: BlogPost[] = [
     category: "Haklar ve Farkındalık",
     readTime: "5 dk okuma",
     date: "20 Ocak 2026",
-    author: "Av. Deniz Kutlu",
-    authorRole: "Sağlık Hukuku Danışmanı",
+    author: "ARAMIZDA Editoryal Ekip",
+    authorRole: "Haklar ve Farkındalık Derlemesi",
+    coverImage: "/assets/illustrations/aramizda-haklar.png",
+    coverAlt: "Çalışma yaşamında eşitlik, gizlilik ve sağlık haklarını anlatan illüstrasyon",
     excerpt: "İşe giriş sağlık muayenelerinde rutin dışı test dayatmaları, gizli taramalar ve yasal koruma kalkanınız.",
     content: [
       "Türkiye Cumhuriyeti Anayasası'nın 17. ve 20. maddeleri kişisel dokunulmazlığı ve özel hayatın gizliliğini teminat altına alır.",

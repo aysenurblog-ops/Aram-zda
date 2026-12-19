@@ -97,26 +97,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               
               {/* Layered organic graphic frame */}
               <div className="relative rounded-3xl overflow-hidden border-2 border-white shadow-xl bg-gradient-to-br from-[#E7B0B3]/40 via-[#F6E9E9] to-[#B7A7C9]/30 p-2">
-                <div className="relative aspect-[16/10] sm:aspect-[4/3] rounded-2xl overflow-hidden bg-[#E7B0B3]/20">
+                <div className="relative aspect-square rounded-2xl overflow-hidden bg-[#F6E9E9]">
                   <img
-                    src="/src/assets/images/aramizda_hero_editorial_1792501314310.jpg"
-                    alt="ARAMIZDA - Birbirini anlayan insan figürleri ve kesişen silüetler editoryal sanatı"
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover transform hover:scale-105 transition-transform duration-700 ease-out"
+                    src="/assets/illustrations/aramizda-hero.png"
+                    alt="ARAMIZDA — Farklı insanların açık ve kapsayıcı bir şekilde konuşup birbirini dinlediği illüstrasyon"
+                    loading="eager"
+                    className="w-full h-full object-cover"
                   />
-                  
-                  {/* Subtle contrast gradient */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#241418]/70 via-transparent to-transparent" />
-                  
-                  {/* Overlay Quote Badge */}
-                  <div className="absolute bottom-4 left-4 right-4 text-white">
-                    <p className="font-display text-lg tracking-wide leading-tight">
-                      “Bilmek ayıp değil. Sormak serbest.”
-                    </p>
-                    <p className="text-xs text-[#F2F0EC]/80 mt-1 font-sans">
-                      Önyargıların yerine bilimi, korkunun yerine empatiyi koyuyoruz.
-                    </p>
-                  </div>
                 </div>
               </div>
 

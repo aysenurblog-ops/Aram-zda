@@ -29,10 +29,10 @@ export const StoriesPage: React.FC = () => {
         
         {/* Header with Visual Banner */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-14">
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-6">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E7B0B3]/40 text-[#7A1E2B] text-xs font-bold uppercase tracking-wider mb-3">
               <Heart className="w-3.5 h-3.5 text-[#C04A4A] fill-current" />
-              <span>Gerçek Deneyimler & Dayanışma</span>
+              <span>Dayanışma ve Deneyim Alanı</span>
             </div>
             
             <h1 className="font-display text-3xl sm:text-5xl text-[#7A1E2B] leading-tight">
@@ -40,7 +40,7 @@ export const StoriesPage: React.FC = () => {
             </h1>
             
             <p className="text-base sm:text-lg text-[#241418]/80 mt-3 leading-relaxed">
-              HIV ile yaşayan bireylerin tanı anından tedaviye, aşktan aile kurmaya ve toplumsal ön yargılara karşı kazandıkları özgürleşme deneyimleri.
+              Tanı sürecinden tedaviye, ilişkilerden toplumsal önyargılarla baş etmeye uzanan deneyimleri görünür kılan güvenli dayanışma alanı.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-4">
@@ -54,25 +54,19 @@ export const StoriesPage: React.FC = () => {
             </div>
           </div>
 
-          <div className="lg:col-span-5">
-            <div className="relative rounded-3xl overflow-hidden border-2 border-white shadow-xl aspect-[4/3] bg-neutral-100">
+          <figure className="lg:col-span-6">
+            <div className="relative rounded-3xl overflow-hidden border-2 border-white shadow-xl aspect-video bg-[#F6E9E9]">
               <img
-                src="/src/assets/images/community_dialogue_warm_1792501315887.jpg"
-                alt="Gençlerin güvenli bir ortamda birbirini dinlediği dayanışma anı"
-                referrerPolicy="no-referrer"
+                src="/assets/illustrations/aramizda-dayanisma.png"
+                alt="Dayanışma ve birbirini yargılamadan dinlemeyi simgeleyen illüstrasyon"
+                loading="lazy"
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
-              <div className="absolute bottom-4 left-4 right-4 text-white">
-                <p className="font-heading font-bold text-base leading-tight">
-                  “Suskunluk virüsten daha bulaşıcıdır. Konuşmak şifadır.”
-                </p>
-                <p className="text-xs text-[#E7B0B3] mt-1">
-                  Akran Dayanışması & Güvenli Alan
-                </p>
-              </div>
             </div>
-          </div>
+            <figcaption className="text-[11px] text-[#241418]/60 mt-2 text-right italic">
+              Editoryal illüstrasyon — HIV ile yaşayan gerçek kişileri temsil etmez.
+            </figcaption>
+          </figure>
         </div>
 
         {/* Ethical & Privacy Standards Box */}
@@ -83,16 +77,73 @@ export const StoriesPage: React.FC = () => {
             </div>
             <div>
               <h3 className="font-heading font-bold text-base text-[#7A1E2B]">
-                Kişisel Veri Gizliliği, Anonimlik ve Açık Rıza Esasımız
+                Kişisel Veri Gizliliği, Anonimlik ve Açık Rıza İlkesi
               </h3>
               <p className="text-xs text-[#241418]/70 mt-1 max-w-2xl leading-relaxed">
-                Tüm anlatılar, katılımcıların tam rızasıyla ve kişisel kimlik bilgilerinden arındırılmış takma isimlerle yer almaktadır. Hiçbir kurgu ve uydurma veri kullanılmaz. Bu platformda kullanıcı hesabı veya kişisel sağlık verisi toplanmaz.
+                Gerçek yaşam tanıklıkları yalnızca kişilerin açık rızası ve kimliksizleştirme onayıyla yayımlanır. Aşağıdaki üç kart, onaylanmış tanıklıklar eklenene kadar süreci anlatan <strong>temsili editoryal senaryolar</strong> olarak sunulmaktadır.
               </p>
             </div>
           </div>
           <div className="text-xs font-semibold text-[#C04A4A] bg-[#F6E9E9] px-3.5 py-1.5 rounded-xl shrink-0">
-            %100 Gizlilik Güvencesi
+            Açık Rıza Esaslı
           </div>
+        </div>
+
+        {/* Emotional Support & Social Solidarity Visual Band */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-14">
+          <div className="bg-white rounded-3xl overflow-hidden border border-[#E7B0B3]/60 shadow-sm">
+            <div className="aspect-video w-full bg-[#F6E9E9] overflow-hidden">
+              <img
+                src="/assets/illustrations/aramizda-psikoloji.png"
+                alt="Duygusal destek ve psikolojik iyi oluşu temsil eden illüstrasyon"
+                loading="lazy"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="p-6 sm:p-7">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-[#C04A4A] mb-1">
+                Duygusal Destek
+              </p>
+              <h2 className="font-heading font-bold text-xl text-[#7A1E2B] mb-2">
+                Zor duyguları tek başına taşımak zorunda değilsin
+              </h2>
+              <p className="text-xs sm:text-sm text-[#241418]/75 leading-relaxed">
+                Tanı sonrası kaygı ve belirsizlikle baş etmede bilimsel bilgiye ulaşmak, ruh sağlığı desteği almak ve yargısız bir ortamda konuşabilmek büyük fark yaratır.
+              </p>
+            </div>
+          </div>
+
+          <div className="bg-white rounded-3xl overflow-hidden border border-[#E7B0B3]/60 shadow-sm">
+            <div className="aspect-video w-full bg-[#F6E9E9] overflow-hidden">
+              <img
+                src="/assets/illustrations/aramizda-damgalama.png"
+                alt="Toplumsal önyargıların ve damgalayıcı dilin dönüşümünü simgeleyen illüstrasyon"
+                loading="lazy"
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="p-6 sm:p-7">
+              <p className="text-[11px] font-bold uppercase tracking-wider text-[#C04A4A] mb-1">
+                Toplumsal Dayanışma
+              </p>
+              <h2 className="font-heading font-bold text-xl text-[#7A1E2B] mb-2">
+                Önyargıyı kırmak hepimizin ortak sorumluluğu
+              </h2>
+              <p className="text-xs sm:text-sm text-[#241418]/75 leading-relaxed">
+                Etiketleyici olmayan, insan odaklı bir dil kullanmak; HIV ile yaşayan bireylerin kendini gizlemek zorunda kalmadığı kapsayıcı bir toplumun ilk adımıdır.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Stories Grid Heading */}
+        <div className="mb-6">
+          <p className="text-xs font-bold uppercase tracking-wider text-[#C04A4A]">
+            Temsili Editoryal Senaryolar
+          </p>
+          <h2 className="font-display text-2xl sm:text-3xl text-[#7A1E2B] mt-1">
+            Sık Karşılaşılan Deneyim Başlıkları
+          </h2>
         </div>
 
         {/* Stories Grid */}
@@ -104,11 +155,11 @@ export const StoriesPage: React.FC = () => {
             >
               <div>
                 {/* Tag & Reading Time */}
-                <div className="flex items-center justify-between text-xs text-[#241418]/60 mb-4">
+                <div className="flex items-center justify-between text-xs text-[#241418]/60 mb-4 gap-2">
                   <span className="font-bold text-[#7A1E2B] uppercase tracking-wider text-[10px]">
                     {story.tag}
                   </span>
-                  <span>{story.readTime}</span>
+                  <span className="shrink-0">{story.readTime}</span>
                 </div>
 
                 {/* Story Title */}
@@ -118,25 +169,25 @@ export const StoriesPage: React.FC = () => {
 
                 {/* Excerpt */}
                 <p className="text-xs sm:text-sm text-[#241418]/75 leading-relaxed mb-6">
-                  "{story.excerpt}"
+                  {story.excerpt}
                 </p>
 
                 {/* Highlight Quote */}
                 <div className="p-4 rounded-2xl bg-[#F6E9E9] border border-[#E7B0B3]/60 mb-6">
-                  <p className="text-xs font-semibold text-[#7A1E2B] italic">
-                    💡 “{story.keyMessage}”
+                  <p className="text-xs font-semibold text-[#7A1E2B]">
+                    “{story.keyMessage}”
                   </p>
                 </div>
               </div>
 
-              {/* Footer Author Profile */}
+              {/* Footer Info */}
               <div className="pt-5 border-t border-[#E7B0B3]/40 flex items-center justify-between">
                 <div>
                   <p className="text-xs font-bold text-[#241418]">
-                    {story.pseudonym} ({story.age})
+                    {story.pseudonym}
                   </p>
                   <p className="text-[11px] text-[#241418]/60">
-                    {story.diagnosisYears} yıldır HIV ile yaşıyor · {story.location}
+                    {story.isIllustrative ? 'Gerçek tanıklık değildir' : `${story.diagnosisYears} yıldır HIV ile yaşıyor · ${story.location}`}
                   </p>
                 </div>
 
@@ -178,7 +229,9 @@ export const StoriesPage: React.FC = () => {
             </h2>
 
             <p className="text-xs text-[#241418]/60 mb-6">
-              Anlatan: {selectedStory.pseudonym} ({selectedStory.age}) · {selectedStory.diagnosisYears} yıllık deneyim · {selectedStory.location}
+              {selectedStory.isIllustrative
+                ? `${selectedStory.pseudonym} — Gerçek bir kişi tanıklığı değildir; editoryal bilgilendirme amaçlı senaryodur.`
+                : `Anlatan: ${selectedStory.pseudonym} (${selectedStory.age}) · ${selectedStory.diagnosisYears} yıllık deneyim · ${selectedStory.location}`}
             </p>
 
             <div className="prose text-sm text-[#241418]/85 leading-relaxed space-y-4 whitespace-pre-line border-t border-[#E7B0B3]/40 pt-4">

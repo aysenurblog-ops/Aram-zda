@@ -34,7 +34,7 @@ export const ExpertSlider: React.FC<ExpertSliderProps> = ({ onSelectInterview, o
               Uzmanlarla Konuşuyoruz
             </h2>
             <p className="text-sm sm:text-base text-[#241418]/75 mt-1 max-w-xl">
-              Hekimler, sosyologlar, klinik psikologlar ve insan hakları hukukçularıyla video ve yazılı röportaj serisi.
+              Uzman röportajları ve bilimsel kaynaklara dayalı editoryal bilgilendirme rehberleri.
             </p>
           </div>
 
@@ -72,7 +72,8 @@ export const ExpertSlider: React.FC<ExpertSliderProps> = ({ onSelectInterview, o
         >
           {EXPERT_INTERVIEWS.map((interview) => {
             const isWritten = interview.format === 'written';
-            const hasPlayableVideo = Boolean(!isWritten && (interview.isExample || interview.youtubeUrl));
+            const isGuide = Boolean(interview.isEditorialGuide);
+            const hasPlayableVideo = Boolean(!isWritten && !isGuide && (interview.isExample || interview.youtubeUrl));
             const hasCover = Boolean(interview.coverImage && interview.coverImage.trim().length > 0);
 
             return (
@@ -89,17 +90,18 @@ export const ExpertSlider: React.FC<ExpertSliderProps> = ({ onSelectInterview, o
                 }}
                 className="min-w-[300px] sm:min-w-[360px] max-w-[360px] snap-start bg-white rounded-3xl overflow-hidden border border-[#E7B0B3]/60 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group cursor-pointer"
               >
-                {/* Image & Video Duration Overlay */}
-                <div className="relative aspect-[16/10] overflow-hidden bg-[#F6E9E9] group/cover">
+                {/* Image & Overlay */}
+                <div className={`relative ${isGuide ? 'aspect-video' : 'aspect-[16/10]'} overflow-hidden bg-[#F6E9E9] group/cover`}>
                   {hasCover ? (
                     <>
                       <img
                         src={interview.coverImage}
-                        alt={`${interview.name} - ${interview.title}`}
+                        alt={isGuide ? interview.interviewTitle : `${interview.name} - ${interview.title}`}
+                        loading="lazy"
                         referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover object-[50%_20%] group-hover/cover:scale-105 transition-transform duration-500"
+                        className={`w-full h-full object-cover ${isGuide ? 'object-center' : 'object-[50%_20%]'} group-hover/cover:scale-105 transition-transform duration-500`}
                       />
-                      {interview.id === 'exp-pelin-irkoren' ? (
+                      {isGuide ? null : interview.id === 'exp-pelin-irkoren' ? (
                         <div className="absolute inset-0 bg-black/35 opacity-0 group-hover/cover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 ease-out pointer-events-none" />
                       ) : (
                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20" />
@@ -115,7 +117,7 @@ export const ExpertSlider: React.FC<ExpertSliderProps> = ({ onSelectInterview, o
                   )}
 
                   {/* Format badge for real entries */}
-                  {!interview.isExample && (
+                  {!isGuide && !interview.isExample && (
                     <div
                       className={`absolute top-3 left-3 text-white text-[10px] font-bold px-2.5 py-1 rounded-md shadow-sm ${
                         isWritten ? 'bg-[#F08A5D]' : 'bg-[#7A1E2B]'
@@ -125,15 +127,8 @@ export const ExpertSlider: React.FC<ExpertSliderProps> = ({ onSelectInterview, o
                     </div>
                   )}
 
-                  {/* Example Content Pill Notice only for sample entries */}
-                  {interview.isExample && (
-                    <div className="absolute top-3 left-3 bg-amber-500/90 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-sm">
-                      Örnek içerik
-                    </div>
-                  )}
-
-                  {/* Duration Badge only if duration exists */}
-                  {interview.duration && (
+                  {/* Duration Badge only if duration exists and not a guide */}
+                  {!isGuide && interview.duration && (
                     <div className="absolute top-3 right-3 bg-black/70 backdrop-blur-sm text-white text-[11px] font-mono px-2 py-1 rounded-md flex items-center gap-1">
                       <Clock className="w-3 h-3 text-[#F08A5D]" />
                       <span>{interview.duration}</span>
@@ -158,8 +153,14 @@ export const ExpertSlider: React.FC<ExpertSliderProps> = ({ onSelectInterview, o
                 {/* Card Body */}
                 <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>
-                    <div className="text-[11px] font-bold uppercase tracking-wider text-[#C04A4A] mb-1">
-                      {interview.categoryLabel}
+                    <div className="flex flex-wrap items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#C04A4A] mb-1">
+                      <span>{interview.categoryLabel}</span>
+                      {isGuide && (
+                        <>
+                          <span aria-hidden="true" className="text-[#241418]/30">·</span>
+                          <span className="text-[#7A1E2B]">Editoryal Bilgilendirme</span>
+                        </>
+                      )}
                     </div>
 
                     <h3 className="font-heading font-bold text-lg text-[#241418] leading-snug group-hover:text-[#7A1E2B] transition-colors mb-2">
@@ -171,15 +172,19 @@ export const ExpertSlider: React.FC<ExpertSliderProps> = ({ onSelectInterview, o
                     </p>
                   </div>
 
-                  {/* Doctor Bio and Action Button */}
+                  {/* Bio / Editorial Label and Action Button */}
                   <div className="pt-4 border-t border-[#E7B0B3]/40 flex items-center justify-between gap-2">
                     <div className="min-w-0">
-                      <p className="text-xs font-bold text-[#7A1E2B] truncate">{interview.name}</p>
-                      <p className="text-[11px] text-[#241418]/60 truncate max-w-[170px]">{interview.title}</p>
+                      <p className="text-xs font-bold text-[#7A1E2B] truncate">
+                        {isGuide ? 'ARAMIZDA Editoryal Rehber' : interview.name}
+                      </p>
+                      <p className="text-[11px] text-[#241418]/60 truncate max-w-[170px]">
+                        {isGuide ? interview.title : interview.title}
+                      </p>
                     </div>
 
                     <span className="px-3.5 py-1.5 rounded-lg bg-[#F6E9E9] group-hover:bg-[#7A1E2B] text-[#7A1E2B] group-hover:text-white text-xs font-semibold transition-colors flex items-center gap-1 shadow-2xs shrink-0">
-                      <span>{isWritten ? 'Röportajın Tamamını Oku' : hasPlayableVideo ? 'İzle' : 'İncele'}</span>
+                      <span>{isGuide ? 'Rehberi Oku' : isWritten ? 'Röportajın Tamamını Oku' : hasPlayableVideo ? 'İzle' : 'İncele'}</span>
                     </span>
                   </div>
 

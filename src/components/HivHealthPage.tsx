@@ -109,6 +109,28 @@ export const HivHealthPage: React.FC = () => {
         {/* Tab 1: HIV vs AIDS */}
         {activeTab === 'kavramlar' && (
           <div className="space-y-8 animate-fadeIn">
+            <div className="bg-white rounded-3xl overflow-hidden border border-[#E7B0B3]/60 shadow-sm grid grid-cols-1 lg:grid-cols-12 items-center">
+              <div className="lg:col-span-6 aspect-video bg-[#F6E9E9] overflow-hidden">
+                <img
+                  src="/assets/illustrations/aramizda-hiv-bilgi.png"
+                  alt="HIV ve AIDS kavramları arasındaki farkı temsil eden bilimsel illüstrasyon"
+                  loading="lazy"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="lg:col-span-6 p-6 sm:p-8">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#C04A4A] mb-2">
+                  Temel Ayrım
+                </p>
+                <h2 className="font-display text-2xl sm:text-3xl text-[#7A1E2B] mb-3">
+                  HIV bir virüstür, AIDS ise ileri evre sendromudur.
+                </h2>
+                <p className="text-sm text-[#241418]/80 leading-relaxed">
+                  Doğru kavramları kullanmak hem bilimsel bilgiyi güçlendirir hem de HIV ile yaşayan bireylere yönelik damgalayıcı dili azaltır.
+                </p>
+              </div>
+            </div>
+
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
               
               {/* HIV Card */}
@@ -198,6 +220,28 @@ export const HivHealthPage: React.FC = () => {
         {/* Tab 2: Transmission vs Non-transmission */}
         {activeTab === 'bulasma' && (
           <div className="space-y-8 animate-fadeIn">
+            <div className="bg-white rounded-3xl overflow-hidden border border-[#E7B0B3]/60 shadow-sm grid grid-cols-1 lg:grid-cols-12 items-center">
+              <div className="lg:col-span-6 aspect-video bg-[#F6E9E9] overflow-hidden">
+                <img
+                  src="/assets/illustrations/aramizda-mit-gercek.png"
+                  alt="Bulaşma yolları ve günlük temasla bulaşmama gerçeklerini temsil eden illüstrasyon"
+                  loading="lazy"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="lg:col-span-6 p-6 sm:p-8">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#C04A4A] mb-2">
+                  Mitler ve Bilimsel Gerçekler
+                </p>
+                <h2 className="font-display text-2xl sm:text-3xl text-[#7A1E2B] mb-3">
+                  HIV gündelik sosyal temasla bulaşmaz.
+                </h2>
+                <p className="text-sm text-[#241418]/80 leading-relaxed">
+                  Bulaşma yollarını net olarak bilmek gereksiz korkuları ortadan kaldırır ve etkili korunma yöntemlerine odaklanmayı sağlar.
+                </p>
+              </div>
+            </div>
+
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               
               {/* How it DOES transmit */}
@@ -278,20 +322,34 @@ export const HivHealthPage: React.FC = () => {
         {/* Tab 3: B=B Scientific Evidence */}
         {activeTab === 'bbb' && (
           <div className="space-y-8 animate-fadeIn">
-            <div className="bg-white rounded-3xl p-8 sm:p-12 border border-[#7A1E2B]/20 shadow-md">
-              <div className="max-w-3xl">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E7B0B3]/30 text-[#7A1E2B] text-xs font-bold uppercase tracking-wider mb-4">
-                  <Sparkles className="w-3.5 h-3.5 text-[#C04A4A]" />
-                  <span>U=U (Undetectable = Untransmittable)</span>
+            <div className="bg-white rounded-3xl overflow-hidden border border-[#7A1E2B]/20 shadow-md">
+              <div className="grid grid-cols-1 lg:grid-cols-12 items-center border-b border-[#E7B0B3]/50">
+                <div className="lg:col-span-6 aspect-video bg-[#F6E9E9] overflow-hidden">
+                  <img
+                    src="/assets/illustrations/aramizda-bb.png"
+                    alt="B=B (Belirlenemeyen = Bulaştırmayan) bilimsel ilkesini temsil eden illüstrasyon"
+                    loading="lazy"
+                    className="w-full h-full object-cover"
+                  />
                 </div>
-                
-                <h3 className="font-display text-3xl sm:text-4xl text-[#7A1E2B] mb-4">
-                  B=B: Belirlenemeyen = Bulaştırmayan
-                </h3>
+                <div className="lg:col-span-6 p-6 sm:p-10">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E7B0B3]/30 text-[#7A1E2B] text-xs font-bold uppercase tracking-wider mb-4">
+                    <Sparkles className="w-3.5 h-3.5 text-[#C04A4A]" />
+                    <span>U=U (Undetectable = Untransmittable)</span>
+                  </div>
+                  
+                  <h3 className="font-display text-3xl sm:text-4xl text-[#7A1E2B] mb-4">
+                    B=B: Belirlenemeyen = Bulaştırmayan
+                  </h3>
 
-                <p className="text-base sm:text-lg text-[#241418]/85 leading-relaxed mb-6">
-                  Bir HIV pozitif birey, düzenli antiretroviral tedavi alarak kanındaki virüs miktarını (viral yük) en az 6 ay boyunca <strong className="text-[#7A1E2B]">"Belirlenemeyen" (kanda saptanamayan)</strong> seviyede tutuyorsa, cinsel yolla virüsü partnerine bulaştırma riski <strong>SIFIRDIR</strong>.
-                </p>
+                  <p className="text-sm sm:text-base text-[#241418]/85 leading-relaxed">
+                    Bir HIV pozitif birey, düzenli antiretroviral tedavi alarak kanındaki virüs miktarını (viral yük) en az 6 ay boyunca <strong className="text-[#7A1E2B]">"Belirlenemeyen" (kanda saptanamayan)</strong> seviyede tutuyorsa, cinsel yolla virüsü partnerine bulaştırma riski <strong>SIFIRDIR</strong>.
+                  </p>
+                </div>
+              </div>
+
+              <div className="p-8 sm:p-10">
+                <div className="max-w-3xl">
 
                 {/* Evidence Stats Strip */}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 p-6 rounded-2xl bg-[#F6E9E9] border border-[#E7B0B3] mb-8">
@@ -319,6 +377,7 @@ export const HivHealthPage: React.FC = () => {
                 </div>
 
               </div>
+              </div>
             </div>
           </div>
         )}
@@ -326,6 +385,28 @@ export const HivHealthPage: React.FC = () => {
         {/* Tab 4: Treatment & Life */}
         {activeTab === 'tedavi' && (
           <div className="space-y-8 animate-fadeIn">
+            <div className="bg-white rounded-3xl overflow-hidden border border-[#E7B0B3]/60 shadow-sm grid grid-cols-1 lg:grid-cols-12 items-center">
+              <div className="lg:col-span-6 aspect-video bg-[#F6E9E9] overflow-hidden">
+                <img
+                  src="/assets/illustrations/aramizda-pep-korunma.png"
+                  alt="Düzenli tedavi, korunma ve sağlık takibini temsil eden illüstrasyon"
+                  loading="lazy"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="lg:col-span-6 p-6 sm:p-8">
+                <p className="text-xs font-bold uppercase tracking-wider text-[#C04A4A] mb-2">
+                  Tedavi ve Korunma
+                </p>
+                <h2 className="font-display text-2xl sm:text-3xl text-[#7A1E2B] mb-3">
+                  Düzenli tedavi ve takip ile uzun, sağlıklı bir yaşam.
+                </h2>
+                <p className="text-sm text-[#241418]/80 leading-relaxed">
+                  Güncel antiretroviral tedaviler virüsü etkili biçimde baskılar; korunma yöntemleri ve düzenli testler ise herkes için güvenli bir sağlık rutini sunar.
+                </p>
+              </div>
+            </div>
+
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               
               <div className="bg-white rounded-3xl p-7 border border-[#E7B0B3]/50 shadow-sm">

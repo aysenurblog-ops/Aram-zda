@@ -64,32 +64,21 @@ export const CampaignGallery: React.FC = () => {
               onClick={() => setActivePosterModal(true)}
               className="group relative rounded-3xl overflow-hidden shadow-lg border-2 border-white bg-white cursor-pointer h-full flex flex-col justify-between"
             >
-              <div className="relative aspect-[3/4] overflow-hidden bg-[#7A1E2B]/10">
+              <div className="relative aspect-[4/5] overflow-hidden bg-[#F6E9E9]">
                 <img
-                  src="/src/assets/images/campaign_awareness_art_1792501315233.jpg"
-                  alt="ARAMIZDA Kampanya Afişi - Breaking Silence, Connection and Compassion"
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  src="/assets/illustrations/aramizda-kampanya.png"
+                  alt="ARAMIZDA Kampanya Afişi — Bilmek ayıp değil. Sormak serbest."
+                  loading="lazy"
+                  className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-80" />
-                
-                <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm text-[#7A1E2B] text-xs font-bold px-3 py-1 rounded-full shadow-sm">
-                  Resmi Farkındalık Afişi
-                </div>
-
-                <div className="absolute bottom-4 left-4 right-4 text-white">
-                  <p className="font-display text-xl leading-tight">
-                    Together, We Speak. Together, We Heal.
-                  </p>
-                  <p className="text-xs text-white/80 mt-1">
-                    Önyargı duvarlarını bilim ve sevgiyle aşıyoruz.
-                  </p>
-                </div>
               </div>
 
               <div className="p-4 bg-white flex items-center justify-between border-t border-[#E7B0B3]/30 text-xs">
-                <span className="font-semibold text-[#7A1E2B]">Afişi Büyüt & İncele</span>
-                <span className="text-[#C04A4A] group-hover:translate-x-1 transition-transform font-bold">Görüntüle →</span>
+                <div>
+                  <span className="font-bold text-[#7A1E2B] block">Resmi Farkındalık Afişi</span>
+                  <span className="text-[11px] text-[#241418]/60">Afişi Büyüt & İncele</span>
+                </div>
+                <span className="text-[#C04A4A] group-hover:translate-x-1 transition-transform font-bold shrink-0">Görüntüle →</span>
               </div>
             </div>
           </div>
@@ -168,11 +157,10 @@ export const CampaignGallery: React.FC = () => {
             className="bg-[#F2F0EC] rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-white p-4 relative"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="relative aspect-[3/4] rounded-2xl overflow-hidden bg-neutral-900 mb-4">
+            <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-[#F6E9E9] mb-4">
               <img
-                src="/src/assets/images/campaign_awareness_art_1792501315233.jpg"
-                alt="ARAMIZDA Kampanya Afişi"
-                referrerPolicy="no-referrer"
+                src="/assets/illustrations/aramizda-kampanya.png"
+                alt="ARAMIZDA Kampanya Afişi — Bilmek ayıp değil. Sormak serbest."
                 className="w-full h-full object-contain"
               />
             </div>

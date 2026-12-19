@@ -25,7 +25,9 @@ export const InfoCardsSection: React.FC<InfoCardsSectionProps> = ({ onNavigateTa
       borderColor: 'border-[#7A1E2B]/20',
       icon: BookOpen,
       iconColor: 'text-[#7A1E2B]',
-      accentColor: '#7A1E2B'
+      accentColor: '#7A1E2B',
+      image: '/assets/illustrations/aramizda-hiv-bilgi.png',
+      imageAlt: 'HIV ve AIDS hakkında bilimsel bilgiyi temsil eden mikroskop ve kitap illüstrasyonu'
     },
     {
       id: 'prevention-testing',
@@ -43,7 +45,9 @@ export const InfoCardsSection: React.FC<InfoCardsSectionProps> = ({ onNavigateTa
       borderColor: 'border-[#C04A4A]/20',
       icon: Shield,
       iconColor: 'text-[#C04A4A]',
-      accentColor: '#C04A4A'
+      accentColor: '#C04A4A',
+      image: '/assets/illustrations/aramizda-pep-korunma.png',
+      imageAlt: 'Kondom, ilaç ve 72 saatlik PEP korunma sürecini anlatan illüstrasyon'
     },
     {
       id: 'myths-facts',
@@ -61,7 +65,9 @@ export const InfoCardsSection: React.FC<InfoCardsSectionProps> = ({ onNavigateTa
       borderColor: 'border-[#B7A7C9]/40',
       icon: HelpCircle,
       iconColor: 'text-[#7A1E2B]',
-      accentColor: '#B7A7C9'
+      accentColor: '#B7A7C9',
+      image: '/assets/illustrations/aramizda-mit-gercek.png',
+      imageAlt: 'HIV hakkında yaygın yanlışları ve bilimsel gerçekleri temsil eden illüstrasyon'
     }
   ];
 
@@ -96,44 +102,56 @@ export const InfoCardsSection: React.FC<InfoCardsSectionProps> = ({ onNavigateTa
               <div
                 key={card.id}
                 onClick={() => onNavigateTab(card.tabId)}
-                className={`group relative rounded-3xl p-7 bg-gradient-to-b ${card.colorBg} bg-white border ${card.borderColor} shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1.5 cursor-pointer flex flex-col justify-between`}
+                className={`group relative rounded-3xl overflow-hidden bg-gradient-to-b ${card.colorBg} bg-white border ${card.borderColor} shadow-sm hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1.5 cursor-pointer flex flex-col justify-between`}
               >
                 <div>
-                  {/* Top Header */}
-                  <div className="flex items-center justify-between mb-5">
-                    <span className="text-[11px] font-bold tracking-wider text-[#7A1E2B] uppercase">
-                      {card.badge}
-                    </span>
-                    <div className="w-10 h-10 rounded-2xl bg-white shadow-2xs border border-[#E7B0B3]/50 flex items-center justify-center group-hover:scale-110 transition-transform">
-                      <Icon className={`w-5 h-5 ${card.iconColor}`} />
-                    </div>
+                  {/* Clean 16:9 Illustration Header */}
+                  <div className="aspect-video w-full overflow-hidden bg-[#F6E9E9] border-b border-[#E7B0B3]/35">
+                    <img
+                      src={card.image}
+                      alt={card.imageAlt}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                    />
                   </div>
 
-                  {/* Title & Subtitle */}
-                  <h3 className="font-heading font-bold text-xl sm:text-2xl text-[#241418] group-hover:text-[#7A1E2B] transition-colors leading-snug">
-                    {card.title}
-                  </h3>
-                  <p className="text-xs font-semibold text-[#C04A4A] mt-1 mb-3">
-                    {card.subtitle}
-                  </p>
-                  
-                  <p className="text-xs sm:text-sm text-[#241418]/75 leading-relaxed mb-6">
-                    {card.description}
-                  </p>
-
-                  {/* Key Takeaways */}
-                  <div className="space-y-2 pt-2 border-t border-[#E7B0B3]/40">
-                    {card.bullets.map((b, i) => (
-                      <div key={i} className="flex items-start gap-2 text-xs text-[#241418]/80 leading-normal">
-                        <CheckCircle className="w-3.5 h-3.5 text-[#C04A4A] shrink-0 mt-0.5" />
-                        <span>{b}</span>
+                  <div className="p-7 pb-0">
+                    {/* Top Header */}
+                    <div className="flex items-center justify-between mb-4">
+                      <span className="text-[11px] font-bold tracking-wider text-[#7A1E2B] uppercase">
+                        {card.badge}
+                      </span>
+                      <div className="w-9 h-9 rounded-2xl bg-white shadow-2xs border border-[#E7B0B3]/50 flex items-center justify-center group-hover:scale-110 transition-transform">
+                        <Icon className={`w-4 h-4 ${card.iconColor}`} />
                       </div>
-                    ))}
+                    </div>
+
+                    {/* Title & Subtitle */}
+                    <h3 className="font-heading font-bold text-xl sm:text-2xl text-[#241418] group-hover:text-[#7A1E2B] transition-colors leading-snug">
+                      {card.title}
+                    </h3>
+                    <p className="text-xs font-semibold text-[#C04A4A] mt-1 mb-3">
+                      {card.subtitle}
+                    </p>
+                    
+                    <p className="text-xs sm:text-sm text-[#241418]/75 leading-relaxed mb-6">
+                      {card.description}
+                    </p>
+
+                    {/* Key Takeaways */}
+                    <div className="space-y-2 pt-2 border-t border-[#E7B0B3]/40">
+                      {card.bullets.map((b, i) => (
+                        <div key={i} className="flex items-start gap-2 text-xs text-[#241418]/80 leading-normal">
+                          <CheckCircle className="w-3.5 h-3.5 text-[#C04A4A] shrink-0 mt-0.5" />
+                          <span>{b}</span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
 
                 {/* Footer Action */}
-                <div className="pt-6 mt-6 border-t border-[#E7B0B3]/30 flex items-center justify-between text-xs font-bold text-[#7A1E2B] group-hover:text-[#C04A4A]">
+                <div className="mx-7 pb-7 pt-5 mt-6 border-t border-[#E7B0B3]/30 flex items-center justify-between text-xs font-bold text-[#7A1E2B] group-hover:text-[#C04A4A]">
                   <span>Detaylı Rehberi Oku</span>
                   <div className="w-7 h-7 rounded-full bg-white flex items-center justify-center shadow-2xs group-hover:translate-x-1 group-hover:bg-[#7A1E2B] group-hover:text-white transition-all">
                     <ArrowUpRight className="w-3.5 h-3.5" />

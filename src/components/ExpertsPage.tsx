@@ -135,12 +135,8 @@ export const ExpertsPage: React.FC<ExpertsPageProps> = ({
             Uzmanlarla Konuşuyoruz
           </h1>
           <p className="text-base sm:text-lg text-[#241418]/80 mt-3 leading-relaxed">
-            Hekimler, klinik psikologlar, hasta hakları savunucuları ve sağlık hukukçularıyla cinsel sağlık, B=B gerçeği ve toplumsal ön yargılar üzerine derinlemesine sohbetler.
+            Gerçekleştirilen uzman röportajları ile bilimsel kaynaklara dayalı editoryal bilgilendirme rehberlerini bir arada inceleyebilirsiniz.
           </p>
-
-          <div className="mt-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-amber-100/90 border border-amber-300 text-amber-900 text-xs font-medium">
-            <span>ℹ️ Not: “Örnek içerik” olarak işaretli kartlar tasarım simülasyonudur; diğer profiller gerçek röportaj içerikleridir.</span>
-          </div>
         </div>
 
         {/* Filter and Search Bar */}
@@ -181,8 +177,9 @@ export const ExpertsPage: React.FC<ExpertsPageProps> = ({
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {filteredInterviews.map((interview) => {
             const isWritten = interview.format === 'written';
-            const hasPlayableExampleVideo = interview.isExample;
-            const hasRealYoutube = Boolean(interview.youtubeUrl && interview.youtubeUrl.trim().length > 0);
+            const isGuide = Boolean(interview.isEditorialGuide);
+            const hasPlayableExampleVideo = !isGuide && interview.isExample;
+            const hasRealYoutube = !isGuide && Boolean(interview.youtubeUrl && interview.youtubeUrl.trim().length > 0);
             const hasCover = Boolean(interview.coverImage && interview.coverImage.trim().length > 0);
 
             return (
@@ -199,17 +196,18 @@ export const ExpertsPage: React.FC<ExpertsPageProps> = ({
                 }}
                 className="bg-white rounded-3xl overflow-hidden border border-[#E7B0B3]/60 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7A1E2B]"
               >
-                {/* Cover Photo Frame */}
+                {/* Cover Photo / Illustration Frame */}
                 <div className="relative aspect-video overflow-hidden bg-[#F6E9E9] group/cover">
                   {hasCover ? (
                     <>
                       <img
                         src={interview.coverImage}
-                        alt={`${interview.name} — ${interview.title}`}
+                        alt={isGuide ? interview.interviewTitle : `${interview.name} — ${interview.title}`}
+                        loading="lazy"
                         referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover object-[50%_20%] group-hover/cover:scale-105 transition-transform duration-700"
+                        className={`w-full h-full object-cover ${isGuide ? 'object-center' : 'object-[50%_20%]'} group-hover/cover:scale-105 transition-transform duration-700`}
                       />
-                      {interview.id === 'exp-pelin-irkoren' ? (
+                      {isGuide ? null : interview.id === 'exp-pelin-irkoren' ? (
                         <div className="absolute inset-0 bg-black/35 opacity-0 group-hover/cover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 ease-out pointer-events-none" />
                       ) : (
                         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/15" />
@@ -229,8 +227,8 @@ export const ExpertsPage: React.FC<ExpertsPageProps> = ({
                     </div>
                   )}
 
-                  {/* Format Badge */}
-                  {!interview.isExample && (
+                  {/* Format Badge (Real interviews only — keep illustrations unobstructed) */}
+                  {!isGuide && !interview.isExample && (
                     <div
                       className={`absolute top-4 left-4 text-[11px] font-bold px-2.5 py-1 rounded-md flex items-center gap-1.5 shadow-sm ${
                         isWritten
@@ -249,23 +247,16 @@ export const ExpertsPage: React.FC<ExpertsPageProps> = ({
                     </div>
                   )}
 
-                  {/* Duration Badge (only if duration exists) */}
-                  {interview.duration && (
+                  {/* Duration Badge (only for real interviews with duration) */}
+                  {!isGuide && interview.duration && (
                     <div className="absolute top-4 right-4 bg-black/75 backdrop-blur-sm text-white text-xs font-mono px-2.5 py-1 rounded-md flex items-center gap-1.5">
                       <Clock className="w-3.5 h-3.5 text-[#F08A5D]" />
                       <span>{interview.duration}</span>
                     </div>
                   )}
 
-                  {/* Example label only for placeholder experts */}
-                  {interview.isExample && (
-                    <div className="absolute top-4 left-4 bg-amber-500/90 text-white text-[11px] font-bold px-2.5 py-1 rounded-md">
-                      Örnek içerik
-                    </div>
-                  )}
-
-                  {/* Play indicator only when video is actually present/simulated */}
-                  {!isWritten && (hasPlayableExampleVideo || hasRealYoutube) && (
+                  {/* Play indicator only when video is actually present */}
+                  {!isWritten && !isGuide && (hasPlayableExampleVideo || hasRealYoutube) && (
                     <div
                       aria-hidden="true"
                       className={
@@ -300,7 +291,7 @@ export const ExpertsPage: React.FC<ExpertsPageProps> = ({
                       {interview.summary}
                     </p>
 
-                    {/* Key Takeaways (for example entries that have them) */}
+                    {/* Key Takeaways */}
                     {interview.keyPoints && interview.keyPoints.length > 0 && (
                       <div className="space-y-1.5 mb-6">
                         {interview.keyPoints.slice(0, 2).map((point, idx) => (
@@ -313,10 +304,14 @@ export const ExpertsPage: React.FC<ExpertsPageProps> = ({
                     )}
                   </div>
 
-                  {/* Expert Info & Detail Link */}
+                  {/* Expert Info / Editorial Guide Attribution & Detail Link */}
                   <div className="pt-5 border-t border-[#E7B0B3]/40 flex flex-wrap items-center justify-between gap-4">
                     <div className="flex items-center gap-3 min-w-0">
-                      {hasCover ? (
+                      {isGuide ? (
+                        <div className="w-10 h-10 rounded-xl bg-[#F6E9E9] border border-[#E7B0B3] flex items-center justify-center text-[#7A1E2B] shrink-0">
+                          <FileText className="w-4 h-4" />
+                        </div>
+                      ) : hasCover ? (
                         <img
                           src={interview.coverImage}
                           alt={interview.name}
@@ -329,8 +324,12 @@ export const ExpertsPage: React.FC<ExpertsPageProps> = ({
                         </div>
                       )}
                       <div className="min-w-0">
-                        <p className="text-sm font-bold text-[#7A1E2B] truncate">{interview.name}</p>
-                        <p className="text-[11px] text-[#241418]/65 truncate">{interview.title}</p>
+                        <p className="text-sm font-bold text-[#7A1E2B] truncate">
+                          {isGuide ? 'ARAMIZDA Editoryal Ekip' : interview.name}
+                        </p>
+                        <p className="text-[11px] text-[#241418]/65 truncate">
+                          {isGuide ? 'Editoryal Bilgilendirme Rehberi' : interview.title}
+                        </p>
                       </div>
                     </div>
 
@@ -341,7 +340,7 @@ export const ExpertsPage: React.FC<ExpertsPageProps> = ({
                           : 'bg-[#7A1E2B] group-hover:bg-[#C04A4A]'
                       }`}
                     >
-                      <span>{isWritten ? 'Röportajın Tamamını Oku' : 'Röportaj ve İçerikleri İncele'}</span>
+                      <span>{isGuide ? 'Rehberi Oku' : isWritten ? 'Röportajın Tamamını Oku' : 'Röportaj ve İçerikleri İncele'}</span>
                       <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                     </span>
                   </div>

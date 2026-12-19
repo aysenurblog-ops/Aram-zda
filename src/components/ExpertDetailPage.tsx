@@ -149,6 +149,7 @@ export const ExpertDetailPage: React.FC<ExpertDetailPageProps> = ({
     expert.youtubeEmbedUrl && expert.youtubeEmbedUrl.trim().length > 0
   );
   const isWrittenInterview = expert.format === 'written';
+  const isEditorialGuide = Boolean(expert.isEditorialGuide);
   const hasWrittenInterview = Boolean(
     expert.writtenInterview &&
       expert.writtenInterview.questions.length > 0 &&
@@ -177,38 +178,55 @@ export const ExpertDetailPage: React.FC<ExpertDetailPageProps> = ({
         {/* 1. Uzmanın Fotoğrafı, Adı ve Uzmanlık Alanı + 2. Röportajın Konusu ve Kısa Tanıtımı */}
         <header className="mb-10 sm:mb-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center pb-10 border-b border-[#E7B0B3]/60">
-            {/* Expert Portrait */}
-            <div className="lg:col-span-5">
-              <div className="relative aspect-[4/3] sm:aspect-square lg:aspect-[4/4.2] w-full rounded-3xl overflow-hidden border border-[#E7B0B3]/70 bg-[#F6E9E9]">
-                {hasPortrait ? (
-                  <img
-                    src={expert.coverImage}
-                    alt={`${expert.name} — ${expert.title}`}
-                    referrerPolicy="no-referrer"
-                    onError={() => setPortraitError(true)}
-                    className="w-full h-full object-cover object-[50%_18%]"
-                  />
-                ) : (
-                  <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center">
-                    <div className="w-16 h-16 rounded-2xl bg-white border border-[#E7B0B3] flex items-center justify-center text-[#7A1E2B] mb-3">
-                      <User className="w-7 h-7" />
+            {/* Expert Portrait or Editorial Guide 16:9 Illustration */}
+            <div className={isEditorialGuide ? 'lg:col-span-6' : 'lg:col-span-5'}>
+              <figure>
+                <div
+                  className={`relative ${
+                    isEditorialGuide
+                      ? 'aspect-video'
+                      : 'aspect-[4/3] sm:aspect-square lg:aspect-[4/4.2]'
+                  } w-full rounded-3xl overflow-hidden border border-[#E7B0B3]/70 bg-[#F6E9E9]`}
+                >
+                  {hasPortrait ? (
+                    <img
+                      src={expert.coverImage}
+                      alt={isEditorialGuide ? expert.interviewTitle : `${expert.name} — ${expert.title}`}
+                      referrerPolicy="no-referrer"
+                      onError={() => setPortraitError(true)}
+                      className={`w-full h-full object-cover ${isEditorialGuide ? 'object-center' : 'object-[50%_18%]'}`}
+                    />
+                  ) : (
+                    <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center">
+                      <div className="w-16 h-16 rounded-2xl bg-white border border-[#E7B0B3] flex items-center justify-center text-[#7A1E2B] mb-3">
+                        <User className="w-7 h-7" />
+                      </div>
+                      <p className="text-xs font-semibold text-[#7A1E2B]">
+                        Orijinal Fotoğraf Alanı
+                      </p>
+                      <p className="text-[11px] text-[#241418]/60 mt-1 max-w-[200px]">
+                        Uzman fotoğrafı yüklendiğinde bu alanda yer alacaktır.
+                      </p>
                     </div>
-                    <p className="text-xs font-semibold text-[#7A1E2B]">
-                      Orijinal Fotoğraf Alanı
-                    </p>
-                    <p className="text-[11px] text-[#241418]/60 mt-1 max-w-[200px]">
-                      Uzman fotoğrafı yüklendiğinde bu alanda yer alacaktır.
-                    </p>
-                  </div>
+                  )}
+                </div>
+                {isEditorialGuide && (
+                  <figcaption className="text-[11px] text-[#241418]/60 mt-2 italic">
+                    Editoryal illüstrasyon — gerçek kişi fotoğrafı değildir.
+                  </figcaption>
                 )}
-              </div>
+              </figure>
             </div>
 
             {/* Expert Identity & Interview Intro */}
-            <div className="lg:col-span-7 flex flex-col items-start">
+            <div className={`${isEditorialGuide ? 'lg:col-span-6' : 'lg:col-span-7'} flex flex-col items-start`}>
               {/* Unboxed Category Metadata */}
               <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#C04A4A] mb-3">
-                {isWrittenInterview ? (
+                {isEditorialGuide ? (
+                  <span className="font-['Montserrat',sans-serif] text-[#7A1E2B]">
+                    Editoryal Bilgilendirme <span className="text-[#C04A4A] mx-1">/</span> {expert.categoryLabel}
+                  </span>
+                ) : isWrittenInterview ? (
                   <span className="font-['Montserrat',sans-serif] text-[#7A1E2B]">
                     Uzmanlarla Konuşuyoruz <span className="text-[#C04A4A] mx-1">/</span> Yazılı Röportaj
                   </span>
@@ -318,7 +336,7 @@ export const ExpertDetailPage: React.FC<ExpertDetailPageProps> = ({
         </header>
 
         {/* 3. YouTube Röportaj Videosu (Sadece Video Röportaj formatında gösterilir) */}
-        {!isWrittenInterview && (
+        {!isWrittenInterview && !isEditorialGuide && (
           <section aria-label="Röportajın Tamamını İzle" className="mb-14 sm:mb-16">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
               <div>
@@ -602,7 +620,7 @@ export const ExpertDetailPage: React.FC<ExpertDetailPageProps> = ({
                   {/* Editorial Article Header */}
                   <header className="mb-8">
                     <p className="text-xs font-bold uppercase tracking-wider text-[#C04A4A] mb-3">
-                      Röportajdan Notlar
+                      {isEditorialGuide ? 'Bilgilendirme Rehberi' : 'Röportajdan Notlar'}
                     </p>
 
                     <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#7A1E2B] mb-3">
@@ -838,7 +856,9 @@ export const ExpertDetailPage: React.FC<ExpertDetailPageProps> = ({
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              {otherExperts.map((item) => (
+              {otherExperts.map((item) => {
+                const itemIsGuide = Boolean(item.isEditorialGuide);
+                return (
                 <article
                   key={item.id}
                   onClick={() => onSelectExpert(item)}
@@ -853,13 +873,14 @@ export const ExpertDetailPage: React.FC<ExpertDetailPageProps> = ({
                   className="bg-white rounded-2xl overflow-hidden border border-[#E7B0B3]/60 hover:border-[#7A1E2B]/50 transition-all cursor-pointer flex flex-col justify-between group"
                 >
                   <div>
-                    <div className="aspect-[16/10] w-full bg-[#F6E9E9] overflow-hidden flex items-center justify-center">
+                    <div className={`${itemIsGuide ? 'aspect-video' : 'aspect-[16/10]'} w-full bg-[#F6E9E9] overflow-hidden flex items-center justify-center`}>
                       {item.coverImage ? (
                         <img
                           src={item.coverImage}
-                          alt={item.name}
+                          alt={itemIsGuide ? item.interviewTitle : item.name}
+                          loading="lazy"
                           referrerPolicy="no-referrer"
-                          className="w-full h-full object-cover object-[50%_20%] group-hover:scale-105 transition-transform duration-500"
+                          className={`w-full h-full object-cover ${itemIsGuide ? 'object-center' : 'object-[50%_20%]'} group-hover:scale-105 transition-transform duration-500`}
                         />
                       ) : (
                         <div className="flex flex-col items-center justify-center text-[#7A1E2B]/70 gap-1.5">
@@ -878,21 +899,22 @@ export const ExpertDetailPage: React.FC<ExpertDetailPageProps> = ({
                       <p className="text-[10px] font-bold uppercase tracking-wider text-[#C04A4A] mb-1">
                         {item.contentType || item.categoryLabel}
                       </p>
-                      <h3 className="font-heading font-bold text-base text-[#7A1E2B] leading-snug">
-                        {item.name}
+                      <h3 className="font-heading font-bold text-base text-[#7A1E2B] leading-snug line-clamp-2">
+                        {itemIsGuide ? item.interviewTitle : item.name}
                       </h3>
                       <p className="text-xs text-[#241418]/70 mt-0.5 line-clamp-2">
-                        {item.title}
+                        {itemIsGuide ? item.categoryLabel : item.title}
                       </p>
                     </div>
                   </div>
 
                   <div className="px-5 pb-4 pt-3 border-t border-[#E7B0B3]/30 flex items-center justify-between text-xs font-semibold text-[#7A1E2B]">
-                    <span>Profili İncele</span>
+                    <span>{itemIsGuide ? 'Rehberi Oku' : 'İçeriği İncele'}</span>
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                   </div>
                 </article>
-              ))}
+                );
+              })}
             </div>
           </section>
         )}

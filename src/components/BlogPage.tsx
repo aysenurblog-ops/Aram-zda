@@ -47,8 +47,19 @@ export const BlogPage: React.FC = () => {
 
         {/* Featured Story Box (Front-page salience) */}
         {selectedCategory === 'Tümü' && !searchQuery && (
-          <div className="mb-14 bg-white rounded-3xl p-8 sm:p-12 border border-[#7A1E2B]/20 shadow-md relative overflow-hidden group">
-            <div className="max-w-3xl relative z-10">
+          <div className="mb-14 bg-white rounded-3xl overflow-hidden border border-[#7A1E2B]/20 shadow-md relative group grid grid-cols-1 lg:grid-cols-12 items-center">
+            {featuredPost.coverImage && (
+              <div className="lg:col-span-6 aspect-video bg-[#F6E9E9] overflow-hidden order-1 lg:order-2">
+                <img
+                  src={featuredPost.coverImage}
+                  alt={featuredPost.coverAlt || featuredPost.title}
+                  loading="lazy"
+                  className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
+                />
+              </div>
+            )}
+
+            <div className={`${featuredPost.coverImage ? 'lg:col-span-6' : 'lg:col-span-12 max-w-3xl'} p-8 sm:p-10 lg:p-12 order-2 lg:order-1 relative z-10`}>
               <div className="flex items-center gap-2 text-xs font-bold text-[#C04A4A] uppercase tracking-wider mb-3">
                 <span>ÖNE ÇIKAN MAKALE</span>
                 <span>·</span>
@@ -123,29 +134,45 @@ export const BlogPage: React.FC = () => {
           {filteredPosts.map((post) => (
             <article
               key={post.id}
-              className="bg-white rounded-3xl p-7 border border-[#E7B0B3]/50 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
+              className="bg-white rounded-3xl overflow-hidden border border-[#E7B0B3]/50 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
             >
               <div>
-                <div className="flex items-center justify-between text-xs text-[#241418]/60 mb-3">
-                  <span className="font-bold text-[#C04A4A] uppercase tracking-wider text-[11px]">
-                    {post.category}
-                  </span>
-                  <span>{post.readTime}</span>
+                {post.coverImage && (
+                  <div
+                    onClick={() => setActiveArticle(post)}
+                    className="aspect-video w-full overflow-hidden bg-[#F6E9E9] border-b border-[#E7B0B3]/35 cursor-pointer"
+                  >
+                    <img
+                      src={post.coverImage}
+                      alt={post.coverAlt || post.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+                    />
+                  </div>
+                )}
+
+                <div className="p-7 pb-0">
+                  <div className="flex items-center justify-between text-xs text-[#241418]/60 mb-3">
+                    <span className="font-bold text-[#C04A4A] uppercase tracking-wider text-[11px]">
+                      {post.category}
+                    </span>
+                    <span>{post.readTime}</span>
+                  </div>
+
+                  <h3 
+                    onClick={() => setActiveArticle(post)}
+                    className="font-heading font-bold text-xl text-[#241418] group-hover:text-[#7A1E2B] transition-colors leading-snug mb-3 cursor-pointer"
+                  >
+                    {post.title}
+                  </h3>
+
+                  <p className="text-xs sm:text-sm text-[#241418]/75 leading-relaxed mb-6 line-clamp-3">
+                    {post.excerpt}
+                  </p>
                 </div>
-
-                <h3 
-                  onClick={() => setActiveArticle(post)}
-                  className="font-heading font-bold text-xl text-[#241418] group-hover:text-[#7A1E2B] transition-colors leading-snug mb-3 cursor-pointer"
-                >
-                  {post.title}
-                </h3>
-
-                <p className="text-xs sm:text-sm text-[#241418]/75 leading-relaxed mb-6 line-clamp-3">
-                  {post.excerpt}
-                </p>
               </div>
 
-              <div className="pt-4 border-t border-[#E7B0B3]/40 flex items-center justify-between">
+              <div className="mx-7 pb-7 pt-4 border-t border-[#E7B0B3]/40 flex items-center justify-between">
                 <div>
                   <p className="text-xs font-bold text-[#7A1E2B]">{post.author}</p>
                   <p className="text-[11px] text-[#241418]/60">{post.date}</p>
@@ -207,6 +234,16 @@ export const BlogPage: React.FC = () => {
               <span>·</span>
               <span>{activeArticle.readTime}</span>
             </div>
+
+            {activeArticle.coverImage && (
+              <div className="aspect-video w-full rounded-2xl overflow-hidden bg-[#F6E9E9] border border-[#E7B0B3]/40 mb-7">
+                <img
+                  src={activeArticle.coverImage}
+                  alt={activeArticle.coverAlt || activeArticle.title}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            )}
 
             <div className="prose text-sm sm:text-base text-[#241418]/85 leading-relaxed space-y-4">
               {activeArticle.content.map((paragraph, idx) => (
