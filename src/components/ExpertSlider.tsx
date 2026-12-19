@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { EXPERT_INTERVIEWS, ExpertInterview } from '../data/contentData';
-import { Play, ChevronLeft, ChevronRight, Clock, Award, Sparkles } from 'lucide-react';
+import { Play, ChevronLeft, ChevronRight, Clock, FileText } from 'lucide-react';
 
 interface ExpertSliderProps {
   onSelectInterview: (interview: ExpertInterview) => void;
@@ -31,10 +31,10 @@ export const ExpertSlider: React.FC<ExpertSliderProps> = ({ onSelectInterview, o
               <span>BİLİMSEL SESLER & DİYALOG</span>
             </div>
             <h2 className="font-display text-3xl sm:text-4xl text-[#7A1E2B]">
-              Uzmanlardan Dinle
+              Uzmanlarla Konuşuyoruz
             </h2>
             <p className="text-sm sm:text-base text-[#241418]/75 mt-1 max-w-xl">
-              Hekimler, klinik psikologlar ve insan hakları hukukçularıyla gerçekleştirdiğimiz video röportaj serisi.
+              Hekimler, sosyologlar, klinik psikologlar ve insan hakları hukukçularıyla video ve yazılı röportaj serisi.
             </p>
           </div>
 
@@ -71,7 +71,9 @@ export const ExpertSlider: React.FC<ExpertSliderProps> = ({ onSelectInterview, o
           style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
         >
           {EXPERT_INTERVIEWS.map((interview) => {
-            const hasPlayableVideo = Boolean(interview.isExample || interview.youtubeUrl);
+            const isWritten = interview.format === 'written';
+            const hasPlayableVideo = Boolean(!isWritten && (interview.isExample || interview.youtubeUrl));
+            const hasCover = Boolean(interview.coverImage && interview.coverImage.trim().length > 0);
 
             return (
               <div
@@ -88,16 +90,40 @@ export const ExpertSlider: React.FC<ExpertSliderProps> = ({ onSelectInterview, o
                 className="min-w-[300px] sm:min-w-[360px] max-w-[360px] snap-start bg-white rounded-3xl overflow-hidden border border-[#E7B0B3]/60 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group cursor-pointer"
               >
                 {/* Image & Video Duration Overlay */}
-                <div className="relative aspect-[16/10] overflow-hidden bg-neutral-100">
-                  <img
-                    src={interview.coverImage}
-                    alt={`${interview.name} - ${interview.title}`}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover object-[50%_20%] group-hover:scale-105 transition-transform duration-500"
-                  />
-                  
-                  {/* Gradient vignette */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20" />
+                <div className="relative aspect-[16/10] overflow-hidden bg-[#F6E9E9] group/cover">
+                  {hasCover ? (
+                    <>
+                      <img
+                        src={interview.coverImage}
+                        alt={`${interview.name} - ${interview.title}`}
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover object-[50%_20%] group-hover/cover:scale-105 transition-transform duration-500"
+                      />
+                      {interview.id === 'exp-pelin-irkoren' ? (
+                        <div className="absolute inset-0 bg-black/35 opacity-0 group-hover/cover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 ease-out pointer-events-none" />
+                      ) : (
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20" />
+                      )}
+                    </>
+                  ) : (
+                    <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#F6E9E9] to-[#E7B0B3]/45 text-[#7A1E2B]">
+                      <FileText className="w-8 h-8 mb-1.5" />
+                      <span className="text-[11px] font-bold uppercase tracking-wider">
+                        Yazılı Röportaj
+                      </span>
+                    </div>
+                  )}
+
+                  {/* Format badge for real entries */}
+                  {!interview.isExample && (
+                    <div
+                      className={`absolute top-3 left-3 text-white text-[10px] font-bold px-2.5 py-1 rounded-md shadow-sm ${
+                        isWritten ? 'bg-[#F08A5D]' : 'bg-[#7A1E2B]'
+                      }`}
+                    >
+                      {isWritten ? 'Yazılı Röportaj' : 'Video Röportaj'}
+                    </div>
+                  )}
 
                   {/* Example Content Pill Notice only for sample entries */}
                   {interview.isExample && (
@@ -118,7 +144,11 @@ export const ExpertSlider: React.FC<ExpertSliderProps> = ({ onSelectInterview, o
                   {hasPlayableVideo && (
                     <span
                       aria-hidden="true"
-                      className="absolute inset-0 m-auto w-12 h-12 rounded-full bg-[#7A1E2B]/90 text-white flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:bg-[#C04A4A] transition-all"
+                      className={
+                        interview.id === 'exp-pelin-irkoren'
+                          ? 'absolute inset-0 m-auto w-12 h-12 rounded-full bg-[#7A1E2B]/90 text-white flex items-center justify-center shadow-lg opacity-0 scale-95 group-hover/cover:opacity-100 group-hover/cover:scale-100 group-focus-visible:opacity-100 group-focus-visible:scale-100 transition-all duration-300 ease-out pointer-events-none'
+                          : 'absolute inset-0 m-auto w-12 h-12 rounded-full bg-[#7A1E2B]/90 text-white flex items-center justify-center shadow-lg group-hover:scale-110 group-hover:bg-[#C04A4A] transition-all'
+                      }
                     >
                       <Play className="w-5 h-5 fill-current ml-0.5" />
                     </span>
@@ -149,7 +179,7 @@ export const ExpertSlider: React.FC<ExpertSliderProps> = ({ onSelectInterview, o
                     </div>
 
                     <span className="px-3.5 py-1.5 rounded-lg bg-[#F6E9E9] group-hover:bg-[#7A1E2B] text-[#7A1E2B] group-hover:text-white text-xs font-semibold transition-colors flex items-center gap-1 shadow-2xs shrink-0">
-                      <span>{hasPlayableVideo ? 'İzle' : 'İncele'}</span>
+                      <span>{isWritten ? 'Röportajın Tamamını Oku' : hasPlayableVideo ? 'İzle' : 'İncele'}</span>
                     </span>
                   </div>
 

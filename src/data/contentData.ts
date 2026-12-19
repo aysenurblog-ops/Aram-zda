@@ -46,6 +46,14 @@ export interface ExpertSEO {
   ogImage?: string;
 }
 
+export interface WrittenInterviewQA {
+  questionNumber: number;
+  sectionTitle?: string;
+  question: string;
+  answer: string;
+  pullQuote?: string;
+}
+
 export interface ExpertInterview {
   id: string;
   slug: string;
@@ -56,6 +64,7 @@ export interface ExpertInterview {
   category: 'enfeksiyon' | 'psikoloji' | 'hukuk' | 'danismanlik';
   categoryLabel: string;
   topicTags?: string[];
+  format?: 'video' | 'written';
   contentType?: string;
   interviewTitle: string;
   duration?: string;
@@ -65,11 +74,127 @@ export interface ExpertInterview {
   transcriptExcerpt?: string;
   isExample: boolean;
   youtubeUrl?: string;
+  youtubeEmbedUrl?: string;
   youtubeThumbnail?: string;
+  writtenInterview?: {
+    introNote?: string;
+    draftNotice?: string;
+    questions: WrittenInterviewQA[];
+    closingQuote?: string;
+    awaitingAssetsNote?: string;
+  };
   articles?: ExpertArticle[];
   shortVideos?: ExpertShortVideo[];
   seo?: ExpertSEO;
 }
+
+export interface TimelineEvent {
+  year: string;
+  title: string;
+  description: string;
+  highlight?: string;
+}
+
+export const SOCIAL_LINKS = {
+  instagram: {
+    handle: '@aramizdaco',
+    url: 'https://www.instagram.com/aramizdaco/',
+    label: "Instagram'da Takip Et",
+  },
+  youtube: {
+    url: 'https://youtu.be/boKupwUlpzk',
+    embedUrl: 'https://www.youtube.com/embed/boKupwUlpzk',
+    label: "YouTube'da İzle",
+  },
+};
+
+export const TIMELINE_EVENTS: TimelineEvent[] = [
+  {
+    year: '1981',
+    title: 'İlk resmî vaka bildirimleri',
+    description: 'Daha sonra AIDS olarak tanımlanacak klinik vakalar tıp literatüründe bildirildi.',
+  },
+  {
+    year: '1983',
+    title: "HIV'in keşfi",
+    description: 'Bilim insanları AIDS’e neden olan virüsü izole etti.',
+  },
+  {
+    year: '1985',
+    title: 'İlk HIV testi',
+    description: 'İlk HIV antikor testinin onaylanmasıyla tanı alanında önemli bir adım atıldı.',
+  },
+  {
+    year: '1987',
+    title: 'İlk tedavi',
+    description: "HIV'e karşı geliştirilen ilk antiretroviral ilaç onaylandı.",
+  },
+  {
+    year: '1988',
+    title: 'Dünya AIDS Günü',
+    description: '1 Aralık, HIV ve AIDS konusunda toplumsal farkındalık ve dayanışmayı güçlendirmek amacıyla Dünya AIDS Günü olarak anılmaya başlandı.',
+  },
+  {
+    year: '1991',
+    title: 'Kırmızı kurdele',
+    description: 'Kırmızı kurdele, HIV ile yaşayan bireylerle dayanışmanın uluslararası simgelerinden biri oldu.',
+  },
+  {
+    year: '1996',
+    title: 'Tedavide dönüm noktası',
+    description: 'Kombine antiretroviral tedaviler, HIV ile yaşayan bireylerin yaşam beklentisini önemli ölçüde değiştirdi.',
+  },
+  {
+    year: '2012',
+    title: 'Korunmada yeni bir dönem',
+    description: "HIV edinme olasılığını azaltmaya yönelik ilk PrEP ilacı ABD'de onaylandı.",
+  },
+  {
+    year: 'Günümüz',
+    title: 'Bilim ilerlemeye devam ediyor',
+    description: "Etkili tedaviler sayesinde HIV ile yaşayan bireyler uzun ve sağlıklı bir yaşam sürdürebiliyor. Tedaviyle viral yükü kalıcı olarak belirlenemeyen düzeyde olan bireyler HIV'i cinsel yolla aktarmıyor. Bu bilimsel gerçek B=B, yani Belirlenemeyen = Bulaştırmayan olarak ifade ediliyor.",
+    highlight: 'B=B — Belirlenemeyen = Bulaştırmayan',
+  },
+];
+
+export const TIMELINE_SOURCES = [
+  {
+    label: 'HIV.gov — HIV and AIDS Timeline',
+    url: 'https://www.hiv.gov/hiv-basics/overview/history/hiv-and-aids-timeline',
+  },
+  {
+    label: 'WHO — Why the HIV Epidemic is Not Over',
+    url: 'https://www.who.int/news-room/spotlight/why-the-hiv-epidemic-is-not-over',
+  },
+  {
+    label: 'WHO — HIV and AIDS Questions and Answers',
+    url: 'https://www.who.int/news-room/questions-and-answers/item/hiv-aids',
+  },
+];
+
+export const PUBLICATIONS = {
+  magazine: {
+    id: 'aramizda-dergi-01',
+    title: 'ARAMIZDA Dergi – Sayı 01 / 2027',
+    subtitle: 'HIV, Yaşam ve Toplum',
+    description:
+      'Uzman röportajlarından toplumsal önyargılara, doğru bilinen yanlışlardan sinema ve dizilerde HIV temsiline kadar pek çok konuyu bir araya getirdiğimiz farkındalık dergimiz.',
+    pageCount: 16,
+    pdfFileName: 'aramızda. Sinemada ve dizilerde HIV.pdf',
+    // Gerçek 16 sayfalık PDF yüklendiğinde bu yolu güncelleyin:
+    pdfUrl: '',
+    // PDF'nin gerçek 1. sayfa kapağı ve açık iç sayfa görselleri eklendiğinde:
+    coverImage: '',
+    spreadImage: '',
+  },
+  brochure: {
+    id: 'aramizda-brosur',
+    title: 'ARAMIZDA Broşür',
+    description:
+      'HIV hakkında temel bilgilere hızlı ve kolay bir şekilde ulaşmayı sağlayan, anlaşılır ve kapsayıcı bir bilgilendirme rehberi.',
+    image: '',
+  },
+};
 
 export interface LivingStory {
   id: string;
@@ -186,19 +311,278 @@ export const EXPERT_INTERVIEWS: ExpertInterview[] = [
   {
     id: "exp-pelin-irkoren",
     slug: "dr-pelin-irkoren",
-    name: "Dr. Pelin İrkören",
+    name: "Uzm. Dr. Pelin İrkören",
     title: "Enfeksiyon Hastalıkları ve Klinik Mikrobiyoloji Uzmanı",
     category: "enfeksiyon",
     categoryLabel: "Toplum ve HIV",
     topicTags: ["Toplum ve HIV", "Enfeksiyon Hastalıkları"],
-    contentType: "Uzman Röportajı ve Editoryal Makale",
-    interviewTitle: "Önyargının Bedeli: HIV Hakkında Konuşmak Neden Hâlâ Zor?",
+    format: "video",
+    contentType: "Video ve Yazılı Röportaj",
+    interviewTitle: "HIV'i Konuşmanın Tam Zamanı",
     coverImage: "/assets/aistudio/K_rm_z__Koltukta_Net_Gu_lu_mseme_476395c7.png",
-    summary: "Dr. Pelin İrkören ile HIV'in tıbbi boyutunun ötesine geçerek toplumsal önyargıları, damgalanmayı, erken tanının önemini ve doğru bilgiye erişimi konuşuyoruz.",
+    summary: "HIV hakkında ne kadar doğru bilgiye sahibiz? Tanı ve tedavi süreçlerinden korunma yöntemlerine, erken tanının öneminden toplumdaki önyargılara kadar HIV hakkında merak edilenleri Uzm. Dr. Pelin İrkören ile konuştuk.",
     isExample: false,
-    // YouTube video bağlantısı hazır olduğunda buraya ekleyin:
-    youtubeUrl: "",
+    youtubeUrl: "https://youtu.be/boKupwUlpzk",
+    youtubeEmbedUrl: "https://www.youtube.com/embed/boKupwUlpzk",
     youtubeThumbnail: "/assets/aistudio/K_rm_z__Koltukta_Net_Gu_lu_mseme_476395c7.png",
+    writtenInterview: {
+      introNote: "HIV hakkında ne kadar doğru bilgiye sahibiz? Tanı ve tedavi süreçlerinden korunma yöntemlerine, erken tanının öneminden toplumdaki önyargılara kadar HIV hakkında merak edilenleri Uzm. Dr. Pelin İrkören ile konuştuk.",
+      draftNotice: "ARAMIZDA — Yazılı röportaj (editoryal çalışma taslağı)",
+      questions: [
+        {
+          questionNumber: 1,
+          sectionTitle: "HIV ve AIDS: Tanıdan Tedaviye",
+          question: "HIV nedir? HIV ve AIDS arasındaki farkı açıklayabilir misiniz?",
+          answer: `HIV, insan immün bağışıklık yetmezlik virüsü olarak bilinir. AIDS dediğimiz kavram ise edinilmiş immün yetmezlik ve HIV enfeksiyonunun çok daha ileri evrelerinde, bağışıklığın gerçekten kötüleştiği ve bağışıklık yetmezliğine gelindiği durumda isimlendirdiğimiz bir durumdur.`
+        },
+        {
+          questionNumber: 2,
+          sectionTitle: "HIV ve AIDS: Tanıdan Tedaviye",
+          question: "Günümüzde HIV tanısı alan bir kişiyi nasıl bir tedavi süreci bekliyor?",
+          answer: `HIV ile yaşayan kişilerde tedavi artık oldukça kolay. Tek tablet rejimlerin bulunduğu, düzenli tedaviler kullanıldığı şekilde viral yükün baskılandığı durumlar söz konusu.
+
+Yurt dışında, Amerika'da daha farklı uzun dönemli enjeksiyon tedavileri de mümkün olmakla birlikte bu süreç tedaviler çerçevesinde sürdürülebiliyor.
+
+Tabii ki hastaların kullandığı diğer ilaç tedavileriyle etkileşimleri, metabolik sorunlar, kardiyovasküler hastalıklar ve diğer ek problemler göz önünde bulundurularak her hasta ve her birey özelinde o kişiye özel en uygun tedavi seçilerek tedavi düzenleniyor.`
+        },
+        {
+          questionNumber: 3,
+          sectionTitle: "HIV ve AIDS: Tanıdan Tedaviye",
+          question: "HIV enfeksiyonunun AIDS evresine ilerlemesinde hangi faktörler etkili olabilir? Erken tanı ve tedavi bu süreci nasıl etkiler?",
+          answer: `Erken tanı ve tedavi, HIV enfeksiyonunun ilerlemesini ve bağışıklık yetmezliği gelişmesini kesinlikle önlemekte. Çünkü sizin HIV virüsüyle beraber geçirdiğiniz her dakika, her saniye, her sene sizin bağışıklığınızın giderek çökmesine ve vücutta genel bir tükenmişlik sendromuna yol açmakta.
+
+Bu nedenle erken tanıyla beraber daha henüz lenfosit grupları ve diğer organlarda hasar gelişmeden virüsün baskılanması ve virolojik baskılanma elde edilmesi çok önemli.`
+        },
+        {
+          questionNumber: 4,
+          sectionTitle: "HIV ve AIDS: Tanıdan Tedaviye",
+          question: "HIV ile yaşayan bir kişiyi dış görünüşünden veya belirtilerinden anlamak mümkün müdür? HIV enfeksiyonunda görülebilen belirtiler nelerdir?",
+          answer: `HIV ile yaşayan bireyler bazen hiç semptom vermeyebilirler. Normal grip benzeri semptomlar dediğimiz ateş, öksürük, halsizlik, genel vücutta yaygın döküntüler olabilecek nonspesifik semptomlarla kendini gösterebilirler.
+
+Bu evreyi atlattıktan sonra bazı kişilerin bağışıklık sistemi o kadar güçlüdür ki başka herhangi bir bulgu vermeden veya belirti göstermeden hastalar kendi yaşamlarına devam edebilirler.
+
+Bazı kişilerde de, özellikle bu AIDS evresine ilerlediği durumlarda, gerçekten aşırı kilo kaybı, gece terlemeleri, yüksek ateş, tükenmiş bir vücut ve solgun bir suratla karşımıza gelebiliyorlar. İleri merkezlerde, üçüncü basamak kuruluşlarda takip ve tedavileri gerekiyor bu hastaların.`
+        },
+        {
+          questionNumber: 5,
+          sectionTitle: "HIV ve AIDS: Tanıdan Tedaviye",
+          question: "Türkiye'de HIV tanısının gecikmesine yol açan başlıca etkenler sizce nelerdir?",
+          answer: `Öncelikle ayrımcılık ve damgalanma olduğunu düşünüyorum. Çünkü insanlar her ne kadar korunmasız cinsel ilişki veya riskli davranışlarda bulunsalar da aile baskısı, iş yerinden atılma korkusu veya çevresindeki başka kişilerden alacağı tepkilerden korktukları için test sürecini giderek öteleyebiliyorlar ve bize çok daha ileri evrede ve gerçekten geri döndürülemez durumlarda gelebiliyorlar.`
+        },
+        {
+          questionNumber: 6,
+          sectionTitle: "HIV ve AIDS: Tanıdan Tedaviye",
+          question: "B=B (Belirlenemeyen = Bulaştırmayan) kavramı ne anlama geliyor? Toplumun bu kavramı doğru anlaması neden önemli?",
+          answer: `Belirlenemeyen eşittir bulaştırmayan, HIV tedavisinde ve takibinde gerçekten çığır açan noktalardan biri.
+
+Çünkü belirlenemeyen eşittir bulaştırmayan, biraz önce bahsetmiş olduğum ayrımcılık ve damgalanma konusuna önemli ket vuran basamaklardan biri.
+
+Uygun tedavi altında düzenli tedavi kullanan bir kişinin altı aydan uzun süre boyunca kandaki HIV RNA seviyesi ölçülemez, yani belirlenemez duruma geldiğinde korunmasız cinsel yolla partnerine HIV virüsü bulaştırma riskinin olmadığı gösterilmiştir. Bu, HIV takibinde ve HIV sürecinde ayrımcılık ve damgalanmaya engel olacak en büyük basamaklardan biridir.
+
+Toplumun bu kavramı doğru anlaması önemli çünkü bu kavramla birlikte korunmasız cinsel ilişkilerin ve çocuk yapabilmenin de önü açılıyor.
+
+HIV ile yaşayan bir kişi uygun tedavi altında çocuk sahibi olabilecek. HIV ile yaşamayan bir kişiyle hemen hemen aynı yaşam standartlarına, aynı kaliteye ve aynı olanaklara sahip olabilecekler.
+
+Bu aşamada ayrımcılık ve damgalanma bir yana, hayat kalitesini artırmak ve toplum bilincini sağlamak konusunda çok önemli bir terim olduğunu düşünüyorum.`
+        },
+        {
+          questionNumber: 7,
+          sectionTitle: "HIV ve AIDS: Tanıdan Tedaviye",
+          question: "HIV'in günümüzde tedaviyle kontrol altında tutulabilmesine rağmen hâlâ korkuyla anılmasını nasıl değerlendiriyorsunuz?",
+          answer: `1980'lerde ilk başta tanılar ve bu AIDS kavramı karşımıza çıkıyor. Ondan sonra da belli başlı ünlüler, özellikle Freddie Mercury gibi, hayatı film olmuş, sanatsal alanlarda da gördüğümüz ve insanların genellikle belki kanserden daha çok korktuğu, güncel tedavi ve takip yöntemlerini bilmeden tamamen yıllar öncesinin bizde bıraktığı korku ve ön yargılarla yaklaştığımız için belki de şu an hâlâ bu şekilde korkuluyor.`
+        },
+        {
+          questionNumber: 8,
+          sectionTitle: "HIV ile Yaşamak",
+          question: "Araştırmacıları arasında yer aldığınız “Kronik İnflamatuar Bir Durum Olarak HIV İnfeksiyonu: Tedavi Sonuçlarımız” başlıklı çalışmanızdan hareketle, HIV tedaviyle baskılandığında bile bağışıklık sisteminde ne gibi değişiklikler devam edebilir?",
+          answer: `HIV'in yarattığı da bir stres var tabii ki vücutta. Bir kronik enflamasyon süreci ve immün yaşlanmaya neden olmakta.
+
+O yüzden her ne kadar tedavi altında HIV virüsünü baskılasak da özellikle geç tanı almış veya geç tedavi başlanmış kişilerde vücutta gelen hasarı, özellikle yaş ilerledikçe rejenere etmek, yenilemek çok zor oluyor.
+
+Yaşlanmanın getirdiği bir kronik enflamasyon, üzerine enfeksiyonun bir kronik yükü, hastalar çok farklı şekillerde karşımıza gelebiliyorlar.`
+        },
+        {
+          questionNumber: 9,
+          sectionTitle: "HIV ile Yaşamak",
+          question: "HIV ile yaşayan bireylerin uzun dönem sağlık takibinde yalnızca viral yükün kontrol altında olması yeterli midir? Başka hangi sağlık göstergeleri önem taşır?",
+          answer: `HIV ile yaşayan bir bireyi gerçekten multidisipliner olarak ele almak zorundayız. Çünkü bu kişinin kalp ve damar hastalığı, endokrin ve metabolik hastalıkları, mental sağlığı ve psikolojisi dahil çok yönlü bir şekilde belli alanlarda uzmanlaşmış ekipler tarafından takip edilmesi gerekiyor.
+
+Çünkü hasta bir bütün. Hastanın sadece HIV enfeksiyonu yok veya hastanın sadece kullandığı belli bir tedavi yok.
+
+Özellikle yaşam süresi de uzuyor. Normal popülasyonun ortalama yaşam süresi ne kadar uzuyorsa bu kişilerin de yaşam süreleri uzuyor ve HIV tedavisi alıyor olsalar bile bu hastaların takipte tansiyon problemleri, şeker problemleri, kendi işleriyle alakalı psikolojik problemleri her zaman karşımıza çıkabilecek.
+
+O yüzden kişiyi bir bütün olarak ele almalı ve gerektiği takdirde multidisipliner bir şekilde sadece enfeksiyon hastalıkları ve klinik mikrobiyoloji uzmanları değil, bütün uzmanlık alanlarını da konuya dahil ederek hastayı takip etmek gerekiyor.`
+        },
+        {
+          questionNumber: 10,
+          sectionTitle: "HIV ile Yaşamak",
+          question: "HIV ile yaşayan bireylerin uzun dönemde yaşam kalitesini etkileyebilecek sağlık sorunları nelerdir?",
+          answer: `Uzun dönemde özellikle ilaç etkileşimlerinden kaçınmaya çalışıyoruz. Bu geriatri popülasyonu olabilir. Onun dışında eklenen diğer yaşla ilgili kanserler, romatizmal hastalıklar, aklımıza gelmeyecek bir sürü ek problem karşımıza çıkabilir.
+
+Bazı kanserleri tetikleyebiliyor. Genellikle bu tedavisiz HIV ile yaşayan kişilerde gördüğümüz problemler. Fırsatçı enfeksiyonlar ve belli bazı kanser türleri için çok önemli ve takip edilmesi gerekiyor.
+
+Özellikle bu HIV virüsünün tutunduğu CD4 lenfositler dediğimiz sayı belli bir sayının altında olduğu takdirde çeşitli lenfoma, lösemi, Kaposi sarkomu dediğimiz cildi veya iç organları tutabilen başka bir kanser türü karşımıza çıkabiliyor.
+
+Aynı şekilde CD4 sayısı dediğimiz lenfosit alt grup sayısı belli bir sayının altında olduğu zaman bu hastalar verem ve fırsatçı enfeksiyonlar için açık ve korunmasız hâle geliyorlar. Sadece tanıyıp tedavi başlamak önemli değil. Takip edilmesi önemli.`
+        },
+        {
+          questionNumber: 11,
+          sectionTitle: "HIV ile Yaşamak",
+          question: "Düzenli tedavi ve takip, kişinin genel sağlığının korunmasında nasıl bir rol oynar?",
+          answer: `Düzenli tedavi ve takip hastaların sağlıklı yaşlanması, olası etkenlere karşı korunmasında oldukça önemli.
+
+HIV ile yaşayan bir bireyin takibi sadece ilaçlarının yazılması veya belli kan tetkiklerinin yapılması değil, eş zamanlı olarak mevsimsel veya dönemsel olarak aşılarının planlanması, taramalarının yapılması, mental ve psikiyatrik sağlığının değerlendirilmesi, kanser taramaları ve aklınıza gelebilecek her türlü alanda normal bir bireyin takip edilmesi gerektiği gibi izlenmesi gerekiyor.
+
+Antiretroviral tedavi kür sağlayan bir tedavi değil. Ne yazık ki HIV enfeksiyonuyla ilgili böyle bir kür şansımız henüz mevcut değil. Baskılayabiliyoruz ancak lenfositlerin içinden, yani o rezervuar dokudan veya diğer lenfoid organlardan geri virüsün kana çıktığı durumlar gelişebiliyor. Baskıyı kaldırdığımız zaman hem viral yük artıyor hem de daha önce kullanmış olduğumuz ilaçlara karşı direnç gelişme riski ortaya çıkıyor.
+
+O yüzden başlanan bir tedavinin mümkün olduğunca ömür boyu kullanılması öneriliyor. Tedavi kesinlikle tanı aldıktan sonra kesilmemesi gerekiyor.
+
+Zaten ilaçları da üçer aylık yazıyoruz. En kötü üç ayda bir hastayı, herhangi bir tetkik yapmasanız da bir görüp doğru içiyor musun, başka bir şey kullanıyor musun, hayatında başka giden ters bir şey var mı gibi sorgulamak gerekiyor. O yüzden tedavi altındaki bir hasta üç ayda bir kesin size geliyor.`
+        },
+        {
+          questionNumber: 12,
+          sectionTitle: "HIV ile Yaşamak",
+          question: "Klinik deneyimlerinizden yola çıkarak HIV ile yaşayan bireylerin sağlık hizmetlerine erişimini nasıl değerlendiriyorsunuz? Bu süreçte karşılaşılan zorluklar veya sunulan destekler nelerdir?",
+          answer: `Tanı aldıktan sonra tedaviye erişimleri çok kolay. Devlet, enfeksiyon hastalıkları uzmanının çıkardığı raporla beraber HIV ile yaşayan kişilerin tedavilerini tamamen karşılıyor.
+
+Asıl önemli nokta kişilerin tanı alma süreci. Kişilerin tanı alma sürecinde hastanelerde ve belli sağlık kuruluşlarında, aile hekimliklerinde bile bu testler yapılıyor, tarama testleri yapılıyor. Ancak ayrımcılık ve damgalanmayla birlikte toplumdaki korku ve önyargı hastaların tanı almasını geciktiriyor.
+
+Bu bağlamda da sivil toplum kuruluşları ve bu kuruluşlarla birlikte görev yapan anonim test merkezleri var. İstanbul, Ankara, İzmir, Mersin, Diyarbakır gibi bazı büyük şehirlerde tamamen herhangi bir kimlik numarası verilmeden sadece sıra numarası alarak anonim bir şekilde test yaptırıp tanı almak mümkün.
+
+Ancak tabii ki halkın bu konuda bilgilendirilmesi ve böyle bir şeyin varlığından haberdar olması gerekiyor.
+
+Bir şekilde bu önyargılar veya toplum baskısı kırılabilirse tedavi süreçleri devlet tarafından destekleniyor ve çok da başarılı sonuçlar elde ediyoruz.`
+        },
+        {
+          questionNumber: 13,
+          sectionTitle: "HIV ile Yaşamak",
+          question: "Söz konusu araştırmanızdan, toplumun HIV ile uzun süreli yaşam hakkında bilmesini istediğiniz en önemli bulgu nedir?",
+          answer: `HIV kontrol edilebilir bir hastalıktır. Tanı aldıktan sonra uygun tedavi ve bireyselleştirilmiş yöntemlerle birlikte HIV ile yaşayan kişilerin HIV ile yaşamayan bir kişiden herhangi bir farkı yoktur.
+
+Bunun bilinmesi hem bulaştırıcılığın kırılması hem de kişilerin daha sağlıklı ve mental olarak daha iyi bir hayat sürmesi için çok önemlidir.`
+        },
+        {
+          questionNumber: 14,
+          sectionTitle: "HIV'den Korkmak mı, Bilgi Sahibi Olmak mı?",
+          question: "Gençlerin HIV ve diğer cinsel yolla bulaşan enfeksiyonlar konusunda en sık yanlış bildiği konular nelerdir?",
+          answer: `Toplumda şöyle bir algı var: HIV virüsü sadece belli bir popülasyonda belli riskli davranışlarla bulaşır düşüncesi. Bu aslında tamamen doğru bir düşünce değil.
+
+HIV virüsü ve diğer hepatitler dediğimiz veya bazı başka cinsel yolla bulaşan hastalıklar, evet, korunmasız cinsel ilişkiyle bulaşabilir ama bunun dışında kan ve kan ürünleriyle veya uygunsuz enjektör kullanımıyla, damar içi uyuşturucu kullanımıyla da geçmektedir.
+
+Ama onun dışında aynı evde yaşayan kişilerin aynı masada yemek yemesi, sarılması, öpüşmesi, tokalaşması gibi herhangi bir cinsel yol olmadan veya kan veya herhangi bir vücut sıvısı alışverişi olmadan geçmesi mümkün değildir.
+
+Cinsel ve kan yolunun dışında anneden bebeğe geçebilir, emzirme yoluyla bebeğe geçebilir.
+
+Ancak hem ayrımcılık hem de damgalanma noktasında önemli ki aynı evde yaşayan kişiler aynı tuvaleti kullanmakla, aynı masada yemek yemekle, aynı odada çay içmekle bulaş yaşamıyorlar.`
+        },
+        {
+          questionNumber: 15,
+          sectionTitle: "HIV'den Korkmak mı, Bilgi Sahibi Olmak mı?",
+          question: "HIV'den korunmak için günümüzde hangi yöntemler kullanılabiliyor?",
+          answer: `En etkili yol korunmak, yani kondom kullanmak. Kondom kullanmak hem HIV'e hem de diğer cinsel yolla bulaşan hastalıklara karşı koruyor ve güvenli cinsel ilişki dediğimiz tanımı karşılıyor.
+
+O yüzden özellikle çok partnerli veya riskli davranışlarda bulunabilecek kişilerin korunarak cinsel ilişkiye girmesi, HIV dahil bütün enfeksiyon etkenleri açısından oldukça koruyucu bir yöntem.
+
+Onun dışında koruma tedavilerine alakalı temas öncesi profilaksi ve temas sonrası profilaksi kavramlarımız var.
+
+Temas sonrası profilaksiye gelecek olursak temasın ne yöntemle olduğu önemli. İlk 72 saat içinde başlanan koruyucu tedavi hastalarda çok ciddi sıkıntıların gelişmesine engel oluyor ve bu tedaviyi yaklaşık bir ay kadar devam ettiriyoruz.
+
+Ancak özellikle sağlık çalışanları çerçevesinden baktığımız zaman kan yoluyla enjektör batması veya aynı enjektör kullanımıyla gelişebilecek enfeksiyonları önlemek istediğimizde saatler içinde temas sonrası koruma profilaksi tedavilerini başlayıp hastalarda enfeksiyon gelişmesini önleyebiliyoruz.`
+        },
+        {
+          questionNumber: 16,
+          sectionTitle: "HIV'den Korkmak mı, Bilgi Sahibi Olmak mı?",
+          question: "HIV açısından riskli bir temas yaşadığını düşünen birey ilk olarak ne yapmalıdır?",
+          answer: `Riskli temas yaşadığını düşünen birey eğer adli bir olguysa, istenmeyen bir cinsel ilişki ise, karşı tarafın durumu bilinmiyorsa veya karşı taraf HIV ile yaşayan kişi ise cinsel ilişki bağlamında ilk 72 saat içinde bir sağlık kuruluşuna başvurmalı ve koruyucu tedavileri almalı.
+
+Ama şöyle durumlar da oluyor: Bir dönem korunmasız cinsel ilişkim oldu ama üstünden de 72 saat geçti. Bende de hafif ateş, kırgınlık, nonspesifik semptomlar başladı. Ne yapmalıyım, derse burada tarama testleri devreye giriyor.
+
+Şu an ülkemizde dördüncü kuşak antijen-antikor kombine tarama testleri mevcut. Takriben üçüncü hafta, yani ilişki sonrası üçüncü hafta itibariyle pozitifleşmeye başlıyorlar. Negatif olursa biz hastaları üç ay sonra kadar tekrar çağırıp bir kere daha test edelim diyoruz.`
+        },
+        {
+          questionNumber: 17,
+          sectionTitle: "HIV'den Korkmak mı, Bilgi Sahibi Olmak mı?",
+          question: "HIV testinde pencere dönemi nedir? Test zamanlaması ve sonuçların değerlendirilmesi açısından neden önemlidir?",
+          answer: `Pencere dönemi ilişkiyle beraber HIV virüsünün vücuda alınması ve vücudun bu sırada tespit edilebilir düzeyde antikorların oluşmaya başladığı döneme kadar geçen süredir.
+
+Bu neden bizim için önemli? Çünkü virüsü ilk aldığımızda vücudumuzda ve periferik kanımızda bu virüsü tespit edecek kadar bir virüs veya bağışıklık hücresi veya antikor partikülü tespit edemiyoruz.
+
+Korunmasız cinsel ilişki sonrasında en az üç hafta sonra hastaları test etmeye çağırıyoruz ki eğer herhangi bir antijen-antikor kompleksi oluştuysa, tespit edilebilir düzeye geldiyse biz bunu o zaman tespit edelim diye.
+
+Test zamanlaması şu açıdan önemlidir: Ne kadar erken tanı koyarsak o kadar vücudu ve lenfosit alt gruplarını koruyabiliriz. Virüsün vücutta yarattığı hasar kontrol edilemez düzeye gelmeden eğer antiviral tedavi başlanırsa o zaman çok daha sağlıklı ve uzun dönem sonuçlar elde edebileceğimiz için hastaları erken test etmeye çağırıyoruz.`
+        },
+        {
+          questionNumber: 18,
+          sectionTitle: "HIV'den Korkmak mı, Bilgi Sahibi Olmak mı?",
+          question: "PrEP ve PEP arasındaki fark nedir? Hangi durumlarda kullanılırlar?",
+          answer: `PrEP ve PEP medikal koruyucu tedavilerdir. Bunlar pre-exposure profilaksi, yani temas öncesi profilaksi ve post-exposure profilaksi dediğimiz temas sonrası profilaksi tanımlarıdır. Riskli davranış öncesinde veya sonrasında uygulanan rejimlerdir.
+
+PrEP'te cinsel ilişkiye girmeden önce eğer karşı tarafın HIV ile yaşayan biri olduğunu biliyorsak tek tablet rejim belli aralıklarla cinsel ilişki sıklığına göre önerilebiliyor. Avrupa ve Amerika'da daha yaygın ve geri ödemede de olan bir sistem ancak bizim ülkemizde henüz resmi bir şekilde geri ödemede değil.
+
+Bunun şöyle bir handikapı var. Bu hastalarda biraz da yalancı bir güvene neden oluyor ve hastaların kondom kullanmasını birazcık daha engelliyor. Çünkü nasılsa HIV'den korunuyorum düşüncesiyle, sanki başka hiçbir cinsel yolla bulaşan hastalık yokmuş gibi, sahip olduğu güvenle beraber diğer enfeksiyonlara karşı açık hâle geliyorlar.
+
+O yüzden kondom ve korunmalı ilişki bizim için en önemli ve en güvenilir olanı.
+
+PEP tedavileri de değerlendirilebilir. Bunlarda genellikle 28 gün kadar tedaviye devam ediyoruz ve normal bir tedavi rejimi uyguluyoruz. Bu hastayı da serolojik ve bazı ileri tetkiklerle takip edip virüsün yerleşmediğini saptıyoruz.
+
+Hap formunun dışında aylık veya belli süreli enjeksiyon tedavileri var. Ancak ülkemizde henüz bunlar ruhsatlandırılmadı. Beklenen tedaviler var.
+
+Kişilerin sağlık kuruluşuna erken dönemde başvurup bu koruyucu tedavileri almaları ileride başka bir hastalık veya daha ileri bir durum gelişmemesi için çok daha değerli.`
+        },
+        {
+          questionNumber: 19,
+          sectionTitle: "HIV'den Korkmak mı, Bilgi Sahibi Olmak mı?",
+          question: "HIV'e karşı geliştirilmiş bir aşı var mı? Bu alandaki bilimsel çalışmalar hangi aşamada?",
+          answer: `Ruhsatlandırılmış bir aşı yok. Çalışmalar devam ediyor tabii ki ama bilimsel olarak örnek verebileceğim belki en değerli şeylerden biri, bazı indeks vakalarda kemik iliği nakliyle kür vakaları var.
+
+Onun dışında yeni hematoloji alanında CAR-T hücre teknolojileri ve çalışmaları var. Bu lenfosit alt gruplarındaki reseptörlerin ve partiküllerin değişimiyle beraber HIV'in hiç tutunmayacağını sağlamak üzerine bazı çalışmalar var ama ruhsatlandırılmış, normal rutin pratiğimizde olan çalışmalar değiller.
+
+Normal günlük tek tablet rejimlerini şu an bizim günlük pratiğimizde uygulayabileceğimiz en etkili ve bilimsel yöntem olarak belirtebiliriz.`
+        },
+        {
+          questionNumber: 20,
+          sectionTitle: "HIV'den Korkmak mı, Bilgi Sahibi Olmak mı?",
+          question: "HIV dışında cinsel yolla bulaşabilen hangi enfeksiyonlara karşı aşıyla korunmak mümkün? Gençlerin özellikle HPV ve Hepatit B aşıları hakkında neleri bilmesi gerekiyor?",
+          answer: `Aşılama gerçekten her anlamda çok önemli. Human papilloma virüsü, HPV ve hepatit B virüsünün aşıyla korunabilirliği kanıtlanmış bir şey.
+
+1998 yılı sonrasında doğan kişilere hepatit B virüsü aşılaması devlet tarafından yenidoğan ve çocuk aşılaması programında var. O yüzden 1998 yılından sonra doğan kişiler genellikle aşılanmış. Ama yine de kişilerin en azından hayatında bir kere hepatit B antikoru baktırmasında fayda var ki vücudundaki antikor seviyesi koruyucu düzeyde mi diye.
+
+Onun dışında human papilloma virüsü bu aralar çok da gündem. Medyadan da takip ediyorsunuzdur. Yine korunmasız cinsel ilişkilerde, riskli temaslarda kansere kadar yol açabilen sonuçlara neden oluyor. Bu açıdan çok önemli.
+
+Özellikle istiyoruz ki biz bir genç insan cinsel aktif döneme gelmeden önce aşılarını olsun ki sağlıklı ve güvenli bir cinsel yaşam deneyimleyebilsin.
+
+Ama tabii devletin karşılamadığı durumlarda bu biraz daha yüklü bir miktara sebep olabiliyor. Herkes karşılayamayabiliyor. Yanıtı alabilmek için 26 yaşına kadar veya ilk cinsel ilişkiyi yaşamadan yaptırılması öneriliyor. Kansere karşı önleyici etkisi var.`
+        },
+        {
+          questionNumber: 21,
+          sectionTitle: "HIV'den Korkmak mı, Bilgi Sahibi Olmak mı?",
+          question: "İnsanların HIV testi yaptırmaktan çekinmesinde toplumsal yargıların nasıl bir etkisi olabilir?",
+          answer: `Ailesel ilişkiler, iş ilişkileri, arkadaşlık ilişkilerinden tutun, genelde toplumda kabul görme kaygısı veya dışlanma korkusu hastaların tanı alma süreçlerini geciktiriyor.
+
+Bunu önleyebilmenin en güzel yolu da halkın bilgilendirilmesi, farkındalık çalışmalarının devam ettirilmesi, sivil toplum kuruluşlarının belki biraz daha yüksek sesle konuşması ve tedavilerin gerçekten etkin olduğunu, belirlenemeyen eşittir bulaştırmayanın bir gerçek olarak kabul gördüğünün belirtilmesidir.`
+        },
+        {
+          questionNumber: 22,
+          sectionTitle: "HIV'den Korkmak mı, Bilgi Sahibi Olmak mı?",
+          question: "Sağlık çalışanlarının kullandığı dil ve hastaya yaklaşımı, HIV ile yaşayan bireylerin tedaviye güvenini ve devamlılığını nasıl etkileyebilir?",
+          answer: `Hasta güvenliği ve gizliliği en önemli konulardan biridir. Yeri geliyor ki bazı hastane sistemlerinde tanı bile görünmüyor. Bu aynı şey psikiyatrinin notlarında da vardır mesela. Başka insanların görüşüne veya izlemesine kapatılabilir.
+
+Tamamen başvurduğunuz kişiyle olan frekans uyumu, enerji uyuşmasıyla alakalı olabilir. Ama her kime başvurursanız başvurun, özellikle bir enfeksiyon hastalıkları uzmanına başvurduğunuzda ve böyle bir durum olduğunda kesinlikle ben herhangi bir şekilde yargılayıcı, dışlayıcı veya sizi kötü hissettiren bir tavırla karşılaşacağınızı düşünmem.
+
+Çünkü biz zaten bunun eğitimini almış ve bu noktada bu tarz riskli durumlarda olan kişilere karşı nasıl davranacağımızın da farkında olan insanlarız.
+
+Ama bunun dışında hasta güvenliği ve gizliliğinin son derece önemli olduğunu, hastayla yaşanan ve paylaşılan durumların başka bir üçüncü kişiyle paylaşılmayacağının garantisini de vermek durumundayız.
+
+Hastanın o anlamda konforlu olması ve size tamamen güvenmesi çok önemli ki hem tedavi uyumu artsın hem de takiplerine korkarak değil, heyecanla, belki severek veya hayatındaki bazı şeyleri paylaşmaya hevesli olarak gelsin istiyoruz.`
+        },
+        {
+          questionNumber: 23,
+          sectionTitle: "ARAMIZDA'ya Özel Kapanış Sorusu",
+          question: "Projemizin sloganı “Bazı şeyler aramızda kalmamalı.” Sizce HIV konusunda artık aramızda kalmaması gereken en önemli bilgi nedir?",
+          answer: `HIV enfeksiyonunun önlenebilir, tanı koyulabilir ve tedavi edilebilir enfeksiyon hastalığı olduğu, aynı zamanda uygun tedaviler altında neredeyse bulaştırıcılığının tamamen önlenebildiği aramızda kalsın.`
+        }
+      ]
+    },
     articles: [
       {
         id: "article-pelin-onyargi",
@@ -253,36 +637,216 @@ export const EXPERT_INTERVIEWS: ExpertInterview[] = [
         disclaimer: "Bu içerik, ARAMIZDA projesi kapsamında gerçekleştirilen uzman röportajından hareketle hazırlanan editoryal bir çalışmadır. Genel bilgilendirme amaçlıdır ve kişisel tıbbi danışmanlık yerine geçmez."
       }
     ],
-    // Dikey 9:16 Reels / Shorts kesitleri eklendikçe url ve coverImage alanlarını doldurun:
-    shortVideos: [
-      {
-        id: "pelin-short-1",
-        title: "Test yaptırmanın önündeki görünmez engeller",
-        platformLabel: "Instagram Reels / YouTube Shorts",
-        url: "",
-        coverImage: ""
-      },
-      {
-        id: "pelin-short-2",
-        title: "B=B (Belirlenemeyen = Bulaştırmayan) neyi değiştirdi?",
-        platformLabel: "Instagram Reels / YouTube Shorts",
-        url: "",
-        coverImage: ""
-      },
-      {
-        id: "pelin-short-3",
-        title: "Sağlık hizmetlerinde güven ve mahremiyet",
-        platformLabel: "Instagram Reels / YouTube Shorts",
-        url: "",
-        coverImage: ""
-      }
-    ],
     seo: {
-      title: "Dr. Pelin İrkören: Önyargının Bedeli | ARAMIZDA",
-      description: "Dr. Pelin İrkören ile HIV'in tıbbi boyutunun ötesine geçerek toplumsal önyargıları, damgalanmayı, erken tanının önemini ve doğru bilgiye erişimi konuşuyoruz.",
-      ogTitle: "Önyargının Bedeli: HIV Hakkında Konuşmak Neden Hâlâ Zor? | Dr. Pelin İrkören",
-      ogDescription: "Dr. Pelin İrkören ile HIV'in tıbbi boyutunun ötesine geçerek toplumsal önyargıları, damgalanmayı, erken tanının önemini ve doğru bilgiye erişimi konuşuyoruz.",
+      title: "Uzm. Dr. Pelin İrkören: HIV'i Konuşmanın Tam Zamanı | ARAMIZDA",
+      description: "HIV hakkında ne kadar doğru bilgiye sahibiz? Tanı ve tedavi süreçlerinden korunma yöntemlerine, erken tanının öneminden toplumdaki önyargılara kadar HIV hakkında merak edilenleri Uzm. Dr. Pelin İrkören ile konuştuk.",
+      ogTitle: "HIV'i Konuşmanın Tam Zamanı | Uzm. Dr. Pelin İrkören",
+      ogDescription: "HIV hakkında ne kadar doğru bilgiye sahibiz? Tanı ve tedavi süreçlerinden korunma yöntemlerine, erken tanının öneminden toplumdaki önyargılara kadar HIV hakkında merak edilenleri Uzm. Dr. Pelin İrkören ile konuştuk.",
       ogImage: "/assets/aistudio/K_rm_z__Koltukta_Net_Gu_lu_mseme_476395c7.png"
+    }
+  },
+  {
+    id: "exp-celal-gundogdu",
+    slug: "celal-gundogdu",
+    name: "Celal Gündoğdu",
+    title: "Sosyolog",
+    category: "psikoloji",
+    categoryLabel: "Toplum ve HIV",
+    topicTags: ["Toplum ve HIV", "Psikoloji & Dayanışma"],
+    format: "written",
+    contentType: "Yazılı Röportaj",
+    interviewTitle: "HIV'in Ötesinde: Toplum, Önyargılar ve Sessizlik",
+    coverImage: "/assets/aistudio/celal-gundogdu_af768da8.png",
+    summary: "HIV ile yaşamak yalnızca tıbbi bir süreçten ibaret değil. Toplumsal önyargılar, ayrımcılık, mahremiyet ve bireylere yüklenen anlamlar da bu deneyimin önemli bir parçası. Sosyolog Celal Gündoğdu ile HIV'in toplumsal boyutunu, medyanın rolünü ve artık hangi sessizlikleri bozmamız gerektiğini konuştuk.",
+    isExample: false,
+    writtenInterview: {
+      introNote: "HIV ile yaşamak yalnızca tıbbi bir süreçten ibaret değil. Toplumsal önyargılar, ayrımcılık, mahremiyet ve bireylere yüklenen anlamlar da bu deneyimin önemli bir parçası. Sosyolog Celal Gündoğdu ile HIV'in toplumsal boyutunu, medyanın rolünü ve artık hangi sessizlikleri bozmamız gerektiğini konuştuk.",
+      questions: [
+        {
+          questionNumber: 1,
+          question: "HIV ile yaşamak mı, HIV ile yaşayan biri olarak toplumda var olmak mı daha zor?",
+          answer: `Aslında ikisi de zor, ancak aralarında önemli bir fark olduğunu düşünüyorum. HIV ile yaşamak bugün tıbbi açıdan yönetilebilir bir süreçken, HIV ile yaşayan bir birey olarak toplumda var olmak hâlâ ciddi güçlükler barındırıyor.
+
+HIV ile yaşayan bireyler yalnızca bir virüsle değil, aynı zamanda toplumun o virüse yüklediği anlamlarla da mücadele etmek zorunda kalıyor. Damgalanma ve ayrımcılık, bireyin yaşamının birçok alanına sirayet ediyor. Goffman’ın damgalanma yaklaşımından hareketle söyleyecek olursak HIV, kişinin toplumsal kimliğinin önüne geçebilen bir etikete dönüşüyor. Birey artık yalnızca bir çalışan, arkadaş, partner, ebeveyn ya da yurttaş olarak değil, HIV statüsü üzerinden tanımlanmaya başlanıyor.
+
+Burada toplumun bir öteki yaratma mekanizmasıyla karşı karşıyayız. HIV ile yaşayan bireyler, çoğunlukla görünmez kılınan, hakkında konuşulan ama kendisine söz hakkı tanınmayan bir gruba dönüşüyor.
+
+Bunun en önemli nedenlerinden biri de HIV’in tarihsel olarak cinsellikle ilişkilendirilmesi. HIV’in cinsel yolla bulaşabilmesi, toplumda kişinin cinsel yaşamına ilişkin bir sorgulamanın başlamasına neden oluyor. Böylece sağlık durumuna ilişkin bir mesele, kişinin ahlakının, yaşam biçiminin ve hatta karakterinin sorgulandığı bir alana taşınıyor.
+
+Dolayısıyla benim için asıl mesele şu: Bir insanın HIV ile yaşaması değil, toplumun o insanın nasıl yaşaması gerektiğine karar verme hakkını kendinde görmesi.`
+        },
+        {
+          questionNumber: 2,
+          question: "Neden bazı sağlık sorunları toplumda empatiyle karşılanırken HIV söz konusu olduğunda ahlaki sorgulamalar başlıyor?",
+          answer: `Bunun önemli nedenlerinden birinin HIV’in tarihsel ve kültürel temsili olduğunu düşünüyorum.
+
+HIV’in ilk ortaya çıktığı dönemlerde özellikle eşcinsel erkeklerle ve LGBTİ+ topluluklarıyla özdeşleştirilmesi, virüsün toplumsal algısının oluşmasında oldukça belirleyici oldu. Medya, siyaset ve dönemin sağlık politikaları aracılığıyla HIV, yalnızca bir sağlık meselesi olarak değil, belirli grupların yaşam biçimleriyle ilişkilendirilen bir mesele olarak sunuldu.
+
+Burada hastalıkların toplumsal olarak nasıl anlamlandırıldığına bakmamız gerekiyor. Toplum bazı sağlık sorunlarını kişinin iradesi dışında gelişen talihsizlikler olarak görürken HIV söz konusu olduğunda kişinin geçmişini, cinsel yaşamını ve tercihlerini sorgulamaya başlıyor. Yani sağlık durumunun kendisinden çok, o sağlık durumunun nasıl edinilmiş olabileceği üzerinden bir ahlak yargısı kuruluyor.
+
+Cinsel özgürlüğün hâlâ çeşitli toplumsal normlarla sınırlandırıldığı bir yerde, kişinin cinsel yaşamının HIV üzerinden sorgulanması bu ayrımcılığı daha da derinleştiriyor. Üstelik HIV yalnızca cinsel yolla bulaşmıyor; kan yoluyla ve gebelik, doğum ya da emzirme süreçlerinde anneden bebeğe geçiş de söz konusu olabiliyor.
+
+Ancak burada daha temel bir noktayı vurgulamak istiyorum: HIV’in hangi yolla edinildiği, kişinin insan haklarına erişimini veya toplumsal saygınlığını belirleyemez.
+
+Tek eşli ya da çok eşli olmak, heteroseksüel ya da eşcinsel olmak, bir kişinin HIV ile yaşayıp yaşamayacağını belirleyen ahlaki kategoriler değil. HIV’in kendisi de kişinin ahlakına, karakterine ya da cinsel yönelimine ilişkin hiçbir şey söylemez.
+
+Toplumun HIV ile yaşayan bireylere yönelttiği ahlaki sorgulama, aslında cinselliği denetleme ve toplumsal normların dışına çıkan bireyleri cezalandırma mekanizmasının bir parçası. Burada sağlık üzerinden işleyen bir toplumsal kontrol biçiminden söz ediyoruz.
+
+Bence sorulması gereken, bir insanın HIV’i nasıl edindiği değil, o insanın sağlık hizmetine, çalışma yaşamına ve toplumsal hayata neden eşit biçimde erişemediğidir.`
+        },
+        {
+          questionNumber: 3,
+          question: "HIV hakkında bilgi sahibi olmak, önyargısız olmak anlamına gelir mi? İnsanlar bulaş yollarını bilmelerine rağmen neden ayrımcı tutumlar sergileyebiliyor?",
+          answer: `Kesinlikle gelmez. Çünkü bilgi sahibi olmak ile o bilgiyi toplumsal ilişkilerimizde uygulamak birbirinden farklı şeyler.
+
+İnsanların HIV hakkında bilgi sahibi olması, yalnızca bulaş yollarını ezberlemesi anlamına gelmemeli. Aynı zamanda bilgilerini güncel tutmaları, yerleşik önyargılarını sorgulamaları ve öğrendikleri bilimsel gerçekleri gündelik yaşamlarında uygulayabilmeleri gerekiyor.
+
+Örneğin bir insan HIV’in sarılmakla, aynı bardaktan su içmekle ya da aynı tuvaleti kullanmakla bulaşmadığını biliyor olabilir. Ancak HIV ile yaşayan bir insanla karşılaştığında mesafeli davranabiliyor, aynı ortamda bulunmaktan çekinebiliyor. Burada bilgi ile davranış arasında bir kopukluk ortaya çıkıyor.
+
+Sosyolojik açıdan bunu içselleştirilmiş toplumsal normlarla açıklayabiliriz. İnsanlar bazen bilimsel olarak yanlış olduğunu bildikleri düşünceleri bile toplumsal öğrenme yoluyla sürdürmeye devam ediyorlar. Çünkü önyargılar yalnızca bireysel bilgisizlikten değil, aileden, eğitimden, medyadan ve kültürel çevreden edinilen kabullerden besleniyor.
+
+Bunu toplumsal cinsiyet üzerinden basit bir örnekle de açıklayabiliriz. Kadınların araba kullanma becerilerinin erkeklerden daha düşük olduğunu düşünen bir insan, bunun bilimsel bir karşılığı olmadığını bilse bile bu düşünceyi sürdürebiliyor. Çünkü burada mesele yalnızca bilgi değil, yıllardır tekrar edilerek normalleştirilmiş bir toplumsal kabul.
+
+HIV konusunda da benzer bir durum var. İnsanlar virüsün bulaş yollarını öğrenebilir ancak HIV ile yaşayan bireyleri hâlâ tehlikeli, uzak durulması gereken ya da farklı insanlar olarak görebilirler.
+
+Bu nedenle yalnızca bilgilendirme kampanyalarının yeterli olduğunu düşünmüyorum. Bilginin yanı sıra temasın, temsilin ve karşılıklı deneyimin de önemli olduğunu düşünüyorum. HIV ile yaşayan bireylerin kendi hikâyelerini anlatabildiği, görünür olabildiği ve yalnızca HIV statüleri üzerinden tanımlanmadığı bir toplumsal alan yaratmalıyız.
+
+Çünkü önyargıyı kırmak, yalnızca yanlış bir bilgiyi düzeltmek değil, o bilginin arkasında duran toplumsal kabulleri de sorgulamaktır.`,
+          pullQuote: "Çünkü önyargıyı kırmak, yalnızca yanlış bir bilgiyi düzeltmek değil, o bilginin arkasında duran toplumsal kabulleri de sorgulamaktır."
+        },
+        {
+          questionNumber: 4,
+          question: "Bir insanın sağlık durumunu gizlemek zorunda hissetmesi, toplum hakkında bize ne anlatıyor? Mahremiyet ile toplumsal baskının dayattığı sessizlik arasındaki fark nedir?",
+          answer: `Öncelikle mahremiyet ile gizlenmek zorunda bırakılmak arasında çok önemli bir fark var.
+
+Her birey sağlık durumunu kimlerle, ne zaman ve hangi koşullarda paylaşacağına kendisi karar verebilmelidir. HIV ile yaşayan bir bireyin statüsünü paylaşmak istememesi de en doğal haklarından biridir. Ancak burada asıl sorun, kişinin bu bilgiyi paylaşmama kararını özgürce vermesi değil, sağlık hizmetlerine, çalışma yaşamına veya sosyal ilişkilere erişebilmek için gizlemek zorunda hissetmesidir.
+
+Bu durum bize toplumdaki ayrımcılığın yalnızca bireysel tutumlardan ibaret olmadığını gösteriyor. Ayrımcılık bazen kurumların işleyişinde, sağlık hizmetlerinin sunumunda ve çalışma yaşamındaki uygulamalarda da karşımıza çıkıyor.
+
+Örneğin bir diş hekimi üzerinden düşünelim. Sağlık çalışanlarının standart enfeksiyon kontrol önlemlerini her hastaya aynı şekilde uygulaması gerekir. Eldiven, maske ve koruyucu gözlük gibi önlemler zaten sağlık hizmetinin olağan bir parçasıdır. Ancak kişi HIV ile yaşadığını söylediğinde bazı sağlık çalışanlarının gereksiz ek önlemler alması veya hizmet vermeyi reddetmesi söz konusu olabiliyor.
+
+Burada iki ayrı sorun var: Birincisi, bilimsel bilginin sağlık çalışanları tarafından dahi doğru uygulanmaması. İkincisi ise kişinin sağlık hakkına erişiminin HIV statüsü nedeniyle engellenmesi.
+
+Foucault’nun beden ve iktidar ilişkisine dair düşüncelerinden hareketle, bireyin bedeni ve sağlık durumunun nasıl toplumsal denetimin konusu hâline getirildiğini de görebiliriz. Kişi yalnızca sağlık durumuyla değil, bu durumu kime açıklaması gerektiğine dair toplumsal beklentilerle de karşı karşıya kalıyor.
+
+Bence bir insanın mahremiyetini korumak istemesiyle toplumun ona sessiz kalmayı dayatması aynı şey değil. Mahremiyet bir haktır; ayrımcılık korkusuyla susmak ise eşitsizliğin bir sonucudur.
+
+Bir insanın sağlık durumunu gizlemeden de güvenli, eşit ve onurlu bir yaşam sürdürebilmesi gerekiyor. Asıl hedefimiz de bu olmalı.`,
+          pullQuote: "Mahremiyet bir haktır; ayrımcılık korkusuyla susmak ise eşitsizliğin bir sonucudur."
+        },
+        {
+          questionNumber: 5,
+          question: "HIV ile yaşayan bir kadın, aynı zamanda bir anne olduğunda toplumun ona yönelik bakış açısı nasıl değişiyor? Toplumsal cinsiyet ve annelik rolleri damgalanmayı nasıl etkiliyor?",
+          answer: `Bu soruyu kesişimsellik kavramı üzerinden değerlendirmek gerektiğini düşünüyorum. Çünkü HIV ile yaşayan bir kadın yalnızca HIV statüsü nedeniyle değil, aynı zamanda kadın olması, annelik rolü ve toplumun kadın bedenine yüklediği anlamlar nedeniyle de farklı ayrımcılık biçimleriyle karşılaşabiliyor.
+
+Kadınların cinselliği tarih boyunca toplumsal normlar aracılığıyla denetlenmiş. Kadınlardan belirli bir cinsel davranış biçimine sahip olmaları, bedenlerini belirli kurallar çerçevesinde yaşamaları ve annelik gibi rolleri toplumun beklentilerine uygun şekilde yerine getirmeleri bekleniyor.
+
+HIV söz konusu olduğunda bu beklentiler daha da ağırlaşabiliyor. Çünkü HIV ile yaşayan kadın, yalnızca kendi sağlık durumu üzerinden değil, gelecekteki anneliği ve çocuğunun sağlığı üzerinden de sorgulanabiliyor.
+
+Burada anneliğin kutsallaştırılması ve kadının toplumsal değerinin annelik rolüyle ilişkilendirilmesi önemli bir etken. Kadın, HIV ile yaşadığı için iyi bir anne olup olamayacağı üzerinden yargılanabiliyor. Hatta annelik hakkının kendisi bile sorgulanabiliyor.
+
+Oysa HIV ile yaşayan kadınların anne olma, çocuk sahibi olma ve üreme sağlığı hizmetlerinden eşit biçimde yararlanma hakları vardır. Günümüzde etkili tedavi ve uygun sağlık takibiyle anneden bebeğe HIV geçişi önlenebiliyor.
+
+Burada dikkat etmemiz gereken bir başka mesele de kadınların kendi bedenleri üzerindeki karar verme hakları. Bir kadının HIV statüsü, onun annelik kapasitesini, ebeveynlik becerisini veya toplumsal değerini belirleyemez.
+
+Dolayısıyla HIV ile yaşayan kadınların deneyimini yalnızca sağlık başlığı altında değerlendiremeyiz. Bu deneyim aynı zamanda toplumsal cinsiyet eşitsizliği, beden politikaları, üreme hakları ve kadınların özerkliğiyle doğrudan ilişkili.
+
+Bence asıl sorgulamamız gereken, HIV ile yaşayan kadınların annelik yapıp yapamayacağı değil, toplumun neden onların annelik hakkını diğer kadınlardan farklı değerlendirdiği.`
+        },
+        {
+          questionNumber: 6,
+          question: "Toplumun HIV ile yaşayan bireylere yönelik tutumu, onların eğitim, çalışma, sağlık hizmetleri ve sosyal yaşam gibi temel alanlardaki haklarını nasıl etkiliyor?",
+          answer: `Toplumun HIV ile yaşayan bireylere yönelik tutumu, bireylerin yalnızca sosyal ilişkilerini değil, temel haklara erişimlerini de doğrudan etkiliyor.
+
+Burada ayrımcılığın iki boyutundan söz edebiliriz: Bireyler arası ayrımcılık ve kurumsal ayrımcılık.
+
+Bireyler arası ayrımcılığa baktığımızda HIV ile yaşayan bir insanın statüsünü paylaştığında arkadaşları tarafından dışlanması, aynı bardaktan su içmekten çekinilmesi, sarılmaktan kaçınılması ya da sosyal çevresinde farklı muamele görmesi gibi örneklerle karşılaşıyoruz. Oysa HIV gündelik sosyal temasla bulaşan bir virüs değil.
+
+Kurumsal ayrımcılık ise çok daha ciddi sonuçlar doğurabiliyor. Kişiler HIV statüleri nedeniyle sağlık hizmetlerinden mahrum bırakılabiliyor, iş yaşamında ayrımcılığa uğrayabiliyor veya sağlık bilgilerinin gizliliğinin korunmaması nedeniyle işlerini kaybetme riskiyle karşı karşıya kalabiliyor.
+
+Burada özellikle sağlık hakkı ve çalışma hakkı üzerinde durmak istiyorum. Bir insanın HIV statüsü, sağlık hizmetine erişiminin önünde engel oluşturamaz. Aynı şekilde kişinin sağlık bilgisi, işverenin veya iş arkadaşlarının merakını giderecek bir bilgi değildir. Sağlık verileri özel nitelikli kişisel verilerdir ve gizlilik ilkesi çerçevesinde korunmalıdır.
+
+Sosyolojik açıdan baktığımızda bu durum bize yapısal ayrımcılığı gösteriyor. Çünkü kurumların, kuralların ve uygulamaların belirli grupları dezavantajlı konuma getirmesi de ayrımcılığın bir biçimi.
+
+Üstelik bu ayrımcılık tek başına HIV statüsü üzerinden de işlemiyor. Kişinin ekonomik durumu, cinsiyet kimliği, cinsel yönelimi, mesleği ve sosyal çevresi de deneyimlediği ayrımcılığın boyutunu değiştirebiliyor.
+
+Bu nedenle HIV ile yaşayan bireylerin haklarını konuşurken yalnızca sağlık hizmetlerine erişimden söz etmemeliyiz. Eğitim, istihdam, barınma, sosyal güvence, mahremiyet ve toplumsal yaşama katılımı da birlikte değerlendirmeliyiz.
+
+Çünkü HIV ile yaşayan bireylerin ihtiyacı ayrıcalık değil, herkesle eşit koşullarda yaşayabilme hakkıdır.`,
+          pullQuote: "Çünkü HIV ile yaşayan bireylerin ihtiyacı ayrıcalık değil, herkesle eşit koşullarda yaşayabilme hakkıdır."
+        },
+        {
+          questionNumber: 7,
+          question: "Medya, HIV’e yönelik önyargıları yeniden üreten bir araç mı, yoksa toplumsal dönüşümün bir parçası mı? Bu noktada medya ve içerik üreticilerine ne gibi sorumluluklar düşüyor?",
+          answer: `Medya her iki işlevi de yerine getirebilir. Bir taraftan toplumsal önyargıları yeniden üretebilirken diğer taraftan bu önyargıların dönüşmesine katkı sağlayabilir.
+
+Özellikle HIV’in ilk yıllarından itibaren medyada nasıl temsil edildiğine baktığımızda korku, ölüm, tehlike ve ahlaki yargılar üzerinden kurulan bir anlatıyla karşılaşıyoruz. HIV ile yaşayan bireyler çoğunlukla yaşamlarına devam eden insanlar olarak değil, hastalıkları üzerinden tanımlanan ve trajik hikâyelerin öznesi hâline getirilen kişiler olarak sunuldu.
+
+Bunun toplumun HIV algısını şekillendirdiğini düşünüyorum. Örneğin İncir Reçeli gibi popüler kültür ürünleri üzerinden de HIV’in ölümle ve kaçınılmaz bir sonla ilişkilendirildiği anlatıların toplumsal hafızadaki etkisini tartışabiliriz. Burada sinema eserlerinin tek başına ayrımcılığın nedeni olduğunu söylemiyorum. Ancak popüler kültürün tekrar ettiği temsillerin toplumsal algıyı güçlendirme potansiyeli olduğunu düşünüyorum.
+
+Medyanın en önemli sorumluluğu, HIV’i sansasyonel bir haber konusu olmaktan çıkarıp bilimsel ve hak temelli bir çerçevede ele almak olmalı.
+
+Örneğin HIV ve AIDS arasındaki farkın doğru anlatılması, tedaviye erişimin ve güncel bilimsel gelişmelerin aktarılması, B=B bilgisinin görünür kılınması ve gündelik temasla bulaş olmadığına ilişkin bilgilendirmelerin yapılması oldukça önemli.
+
+Bunun yanında HIV ile yaşayan bireylerin hikâyeleri anlatılırken kişilerin mahremiyetine ve kendi hikâyeleri üzerindeki söz haklarına saygı gösterilmeli. İnsanlar yalnızca HIV statülerinden ibaretmiş gibi temsil edilmemeli.
+
+İçerik üreticilerine de önemli sorumluluklar düşüyor. Tıklanma almak veya etkileşim yaratmak adına korku ve yanlış bilgi üreten içerikler paylaşmak, var olan damgalanmayı daha da artırabiliyor.
+
+Ben medyayı yalnızca bilgi aktaran bir araç olarak görmüyorum. Medya aynı zamanda neyin konuşulabilir, kimin görünür ve hangi hayatların toplumsal olarak kabul edilebilir olduğuna ilişkin sınırları da etkiliyor.
+
+Bu nedenle HIV konusunda medyanın görevi yalnızca farkındalık yaratmak değil, toplumun HIV ile yaşayan bireylere bakışını dönüştürebilecek bir temsil alanı oluşturmak.`
+        },
+        {
+          questionNumber: 8,
+          question: "HIV’i normalleştirmek derken aslında neyi normalleştirmemiz gerekiyor? Bir sağlık durumunu mu, farklılıklarla birlikte yaşamayı mı?",
+          answer: `Bence burada normalleştirmemiz gereken şey, HIV’in insanların yaşamlarında karşılaşabilecekleri bir sağlık durumu olduğunu kabul etmek ve bu durum üzerinden insanları birbirinden ayırmaktan vazgeçmek.
+
+HIV’i normalleştirmek, virüsün varlığını önemsizleştirmek veya sağlık takibinin gerekliliğini görmezden gelmek anlamına gelmiyor. Tam tersine, HIV’in bilimsel gerçekler çerçevesinde ele alınmasını ve HIV ile yaşayan bireylerin hayatlarının yalnızca bu statü üzerinden tanımlanmamasını ifade ediyor.
+
+Bugün antiretroviral tedaviler sayesinde HIV ile yaşayan bireyler uzun ve sağlıklı bir yaşam sürdürebiliyor. Düzenli tedaviyle virüs baskılanabiliyor ve belirlenemeyen viral yüke ulaşılabiliyor. Burada B=B, yani Belirlenemeyen = Bulaştırmayan ilkesinden söz ediyoruz. Tedavisini düzenli sürdüren ve viral yükü kalıcı olarak baskılanmış olan bireyler HIV’i cinsel yolla aktarmıyor. Bu, HIV ile yaşayan bireylerin hayatlarını nasıl sürdürebildiklerini anlamamız açısından çok önemli bir bilimsel gelişme. Ancak belirlenemeyen viral yüke ulaşmanın süresi kişiden kişiye değişebilir ve düzenli takip gerektirir.
+
+Bence normalleştirmemiz gereken bir diğer şey de HIV ile yaşayan insanların gündelik hayatlarının sıradanlığını kabul etmek. Onlar da âşık oluyor, çalışıyor, seyahat ediyor, evleniyor, çocuk sahibi oluyor, arkadaşlık kuruyor ve gelecek planları yapıyorlar.
+
+Ancak toplumda HIV ile yaşayan bireylerin hayatlarına ilişkin hâlâ büyük bir bilinmezlik var. Bu bilinmezlik de korkuyu, korku ise ayrımcılığı besliyor.
+
+Burada farklılıklarla birlikte yaşamak kavramı önemli. Toplumsal yaşamın herkesin aynı sağlık durumuna, aynı bedensel özelliklere veya aynı yaşam deneyimlerine sahip olması üzerine kurulamayacağını kabul etmemiz gerekiyor.
+
+Ben HIV’i normalleştirmek derken aslında HIV ile yaşayan insanları normalleştirmemiz gerektiğini değil, onları hiçbir zaman anormal olarak görmememiz gerektiğini söylüyorum.
+
+Çünkü bir insanın sağlık durumu onun toplumsal yaşamdaki yerini, değerini ve haklarını belirlememeli.`,
+          pullQuote: "Bir insanın sağlık durumu onun toplumsal yaşamdaki yerini, değerini ve haklarını belirlememeli."
+        },
+        {
+          questionNumber: 9,
+          question: "Biz ARAMIZDA olarak “Bazı şeyler aramızda kalmamalı.” diyoruz. Sizce HIV konusunda artık hangi sessizliği bozmamız gerekiyor?",
+          answer: `Bence HIV konusunda bozmamız gereken ilk sessizlik, insanların HIV ile yaşadıklarını söylemekten korkmalarına neden olan toplumsal sessizlik.
+
+Geçmişten bugüne HIV’in en büyük sorunlarından biri yalnızca virüsün kendisi değil, onun etrafında oluşturulan korku ve sessizlik kültürü oldu. İnsanlar HIV testi yaptırmaktan çekinebiliyor, sağlık durumlarını paylaşmak istemeyebiliyor veya ayrımcılığa uğrama endişesiyle tedavi süreçlerini çevrelerinden gizlemek zorunda hissedebiliyor.
+
+Burada önemli bir çelişki var: Toplum HIV hakkında konuşmadıkça HIV’in görünmez olduğunu düşünüyor. Oysa HIV var, HIV ile yaşayan insanlar var ve bu insanların hayatları toplumun sessizliği nedeniyle daha da zorlaşabiliyor.
+
+Bir diğer önemli mesele, cinsel sağlık hizmetlerine erişim. Kondom kullanımı hâlâ ahlaki tabularla karşılanabiliyor. Kondomun ekonomik olarak erişilebilir olmaması da önemli bir sorun. Cinsel sağlık eğitiminin yetersizliği, anonim ve ücretsiz test hizmetlerinin sınırlılığı ve koruyucu sağlık hizmetlerine erişimdeki eşitsizlikler de bu tabloyu ağırlaştırıyor.
+
+Burada PrEP ve PEP gibi korunma yöntemlerinin de konuşulması gerekiyor. PrEP, HIV edinme olasılığını azaltmak amacıyla kullanılan temas öncesi korunma yöntemi; PEP ise olası bir HIV temasından sonra, zamanında başlandığında HIV edinilmesini önlemeye yardımcı olan temas sonrası korunma yöntemidir. Türkiye’de PrEP’e erişim ve geri ödeme konusunda önemli eksiklikler bulunuyor. PEP’in de toplum tarafından yeterince bilinmediğini düşünüyorum.
+
+Bu noktada sorumluluğu yalnızca bireylere yükleyemeyiz. Devletin ve kamu kurumlarının da sorumlulukları var. Ücretsiz ve erişilebilir kondom desteği, kapsamlı cinsel sağlık eğitimi, anonim test merkezleri, PrEP ve PEP’e erişimin kolaylaştırılması ve ayrımcılığa karşı etkili mekanizmalar oluşturulması gerekiyor.
+
+Ancak benim bozmak istediğim sessizlik bunların ötesinde. HIV ile yaşayan insanların sürekli kendilerini açıklamak, savunmak veya toplumun kabulünü kazanmak zorunda bırakılmasını normal karşılamamalıyız. Bir insanın HIV statüsünü açıklamadan da sağlık hizmetine erişebildiği, çalışabildiği, ilişki kurabildiği ve toplumsal yaşamın bir parçası olabildiği bir düzen kurmalıyız.
+
+Çünkü HIV ile yaşayan bireylerin görünür olabilmesi için önce toplumun onları görmeye hazır olması gerekiyor.
+
+Son olarak şunu söylemek istiyorum: HIV hakkında konuşmak, yalnızca HIV ile yaşayan bireylerin sorumluluğu değil. Bu hepimizin meselesi. Çünkü ayrımcılık yalnızca ayrımcılığa uğrayan insanları değil, birlikte yaşadığımız toplumsal düzeni de ilgilendiriyor.`,
+          pullQuote: "Çünkü HIV ile yaşayan bireylerin görünür olabilmesi için önce toplumun onları görmeye hazır olması gerekiyor."
+        }
+      ],
+      closingQuote: "Bazı şeyler gerçekten aramızda kalmamalı. Yanlış bilgiler, önyargılar, ayrımcılık ve sessizlik aramızda kalmamalı. Ama insanların sağlık bilgileri, mahremiyetleri ve kişisel hikâyeleri elbette kendi rızaları dışında açığa çıkarılmamalı."
+    },
+    seo: {
+      title: "Celal Gündoğdu: HIV'in Ötesinde: Toplum, Önyargılar ve Sessizlik | ARAMIZDA",
+      description: "HIV ile yaşamak yalnızca tıbbi bir süreçten ibaret değil. Sosyolog Celal Gündoğdu ile HIV'in toplumsal boyutunu, medyanın rolünü ve artık hangi sessizlikleri bozmamız gerektiğini konuştuk.",
+      ogTitle: "HIV'in Ötesinde: Toplum, Önyargılar ve Sessizlik | Celal Gündoğdu",
+      ogDescription: "Sosyolog Celal Gündoğdu ile HIV'in toplumsal boyutunu, önyargıları, mahremiyeti, ayrımcılığı ve medyanın rolünü konuştuk.",
+      ogImage: "/assets/aistudio/celal-gundogdu_af768da8.png"
     }
   },
   {

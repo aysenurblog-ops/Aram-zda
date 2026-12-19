@@ -16,11 +16,17 @@ import { StoriesPage } from './components/StoriesPage';
 import { PreventionTestPage } from './components/PreventionTestPage';
 import { BlogPage } from './components/BlogPage';
 import { AboutPage } from './components/AboutPage';
+import { NewsPage } from './components/NewsPage';
+import { HomeNewsSection } from './components/HomeNewsSection';
+import { TimelineSection } from './components/TimelineSection';
+import { PublicationsSection } from './components/PublicationsSection';
+import { SocialMediaSection } from './components/SocialMediaSection';
 import { Footer } from './components/Footer';
 import { VideoModal } from './components/VideoModal';
 import { EmergencyPepModal } from './components/EmergencyPepModal';
 import { ExpertInterview, EXPERT_INTERVIEWS } from './data/contentData';
-import { Heart, ArrowRight, ShieldCheck, Sparkles, MessageCircle } from 'lucide-react';
+import { NEWS_ITEMS } from './data/newsData';
+import { Heart, ArrowRight, BookOpen } from 'lucide-react';
 
 function getInitialExpertSlug(): string | null {
   if (typeof window === 'undefined') return null;
@@ -32,19 +38,37 @@ function getInitialExpertSlug(): string | null {
   return null;
 }
 
+function getInitialNewsSlug(): string | null {
+  if (typeof window === 'undefined') return null;
+  const params = new URLSearchParams(window.location.search);
+  const slug = params.get('haber');
+  if (slug && NEWS_ITEMS.some((n) => n.slug === slug)) {
+    return slug;
+  }
+  return null;
+}
+
 export default function App() {
   const initialExpertSlug = getInitialExpertSlug();
-  const [activeTab, setActiveTab] = useState<string>(initialExpertSlug ? 'experts' : 'home');
+  const initialNewsSlug = getInitialNewsSlug();
+  const [activeTab, setActiveTab] = useState<string>(
+    initialNewsSlug ? 'news' : initialExpertSlug ? 'experts' : 'home'
+  );
   const [selectedExpertSlug, setSelectedExpertSlug] = useState<string | null>(initialExpertSlug);
+  const [selectedNewsSlug, setSelectedNewsSlug] = useState<string | null>(initialNewsSlug);
   const [selectedInterview, setSelectedInterview] = useState<ExpertInterview | null>(null);
   const [isEmergencyModalOpen, setIsEmergencyModalOpen] = useState<boolean>(false);
 
-  // Sync browser back/forward navigation for shareable expert profile URLs
+  // Sync browser back/forward navigation for shareable expert & news URLs
   useEffect(() => {
     const handlePopState = () => {
-      const slug = getInitialExpertSlug();
-      setSelectedExpertSlug(slug);
-      if (slug) {
+      const expertSlug = getInitialExpertSlug();
+      const newsSlug = getInitialNewsSlug();
+      setSelectedExpertSlug(expertSlug);
+      setSelectedNewsSlug(newsSlug);
+      if (newsSlug) {
+        setActiveTab('news');
+      } else if (expertSlug) {
         setActiveTab('experts');
       }
     };
@@ -58,8 +82,23 @@ export default function App() {
       const url = new URL(window.location.href);
       if (slug) {
         url.searchParams.set('uzman', slug);
+        url.searchParams.delete('haber');
       } else {
         url.searchParams.delete('uzman');
+      }
+      window.history.pushState({}, '', url.toString());
+    }
+  };
+
+  const handleNewsSlugChange = (slug: string | null) => {
+    setSelectedNewsSlug(slug);
+    if (typeof window !== 'undefined') {
+      const url = new URL(window.location.href);
+      if (slug) {
+        url.searchParams.set('haber', slug);
+        url.searchParams.delete('uzman');
+      } else {
+        url.searchParams.delete('haber');
       }
       window.history.pushState({}, '', url.toString());
     }
@@ -70,6 +109,9 @@ export default function App() {
     setActiveTab(tab);
     if (tab !== 'experts' && selectedExpertSlug) {
       handleExpertSlugChange(null);
+    }
+    if (tab !== 'news' && selectedNewsSlug) {
+      handleNewsSlugChange(null);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -114,7 +156,13 @@ export default function App() {
             {/* 3. “Doğru mu, Yanlış mı?” Mini Test */}
             <QuizSection />
 
-            {/* 4. Expert Video Interviews Slider */}
+            {/* 4. Dünden Bugüne — HIV ve AIDS Tarihçesi (Ön İzleme) */}
+            <TimelineSection
+              mode="preview"
+              onOpenFullPage={() => handleTabChange('timeline')}
+            />
+
+            {/* 5. Uzmanlarla Konuşuyoruz — Video & Yazılı Röportajlar */}
             <ExpertSlider
               onSelectInterview={(item) => {
                 if (!item.isExample || (item.articles && item.articles.length > 0)) {
@@ -128,12 +176,28 @@ export default function App() {
               onViewAllExperts={() => handleTabChange('experts')}
             />
 
-            {/* 5. Campaign Awareness Gallery */}
+            {/* 6. Basılı Yayınlarımız — Dergi & Broşür (Ön İzleme) */}
+            <PublicationsSection
+              mode="preview"
+              onOpenFullPage={() => handleTabChange('publications')}
+            />
+
+            {/* 6b. ARAMIZDA'dan Haberler */}
+            <HomeNewsSection
+              onSelectNews={(item) => {
+                setActiveTab('news');
+                handleNewsSlugChange(item.slug);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }}
+              onViewAllNews={() => handleTabChange('news')}
+            />
+
+            {/* 7. Campaign Awareness Gallery */}
             <CampaignGallery />
 
-            {/* 6. Editorial Community Spotlight Callout */}
-            <section className="py-16 bg-[#F2F0EC]">
-              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            {/* 8. Editorial Community Spotlight & Blog/About Previews */}
+            <section className="py-16 bg-[#F2F0EC] border-b border-[#E7B0B3]/40">
+              <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
                 <div className="bg-white rounded-3xl p-8 sm:p-12 border border-[#E7B0B3]/60 shadow-md flex flex-col md:flex-row items-center justify-between gap-8">
                   <div className="max-w-xl">
                     <span className="text-xs font-bold uppercase tracking-wider text-[#C04A4A]">
@@ -163,15 +227,67 @@ export default function App() {
                     </button>
                   </div>
                 </div>
+
+                {/* Compact Previews for Blog & Hakkımızda */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="bg-white rounded-3xl p-7 border border-[#E7B0B3]/60 flex flex-col justify-between gap-5">
+                    <div>
+                      <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#C04A4A] mb-2">
+                        <BookOpen className="w-3.5 h-3.5" />
+                        <span>Editoryal Blog</span>
+                      </span>
+                      <h3 className="font-heading font-bold text-xl text-[#7A1E2B] mb-2">
+                        Bilimsel Rehberler ve Makaleler
+                      </h3>
+                      <p className="text-xs sm:text-sm text-[#241418]/75 leading-relaxed">
+                        HIV ve AIDS, cinsel sağlık, mitler ve gerçekler ile haklar ve farkındalık üzerine hazırladığımız yazıları keşfet.
+                      </p>
+                    </div>
+                    <button
+                      onClick={() => handleTabChange('blog')}
+                      className="self-start inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#7A1E2B] hover:text-[#C04A4A] cursor-pointer"
+                    >
+                      <span>Blog Yazılarını Gör</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                  </div>
+
+                  <div className="bg-white rounded-3xl p-7 border border-[#E7B0B3]/60 flex flex-col justify-between gap-5">
+                    <div>
+                      <span className="text-xs font-bold uppercase tracking-wider text-[#C04A4A] mb-2 block">
+                        Hakkımızda
+                      </span>
+                      <h3 className="font-heading font-bold text-xl text-[#7A1E2B] mb-2">
+                        Bazı şeyler aramızda kalmamalı.
+                      </h3>
+                      <p className="text-xs sm:text-sm text-[#241418]/75 leading-relaxed">
+                        ARAMIZDA sosyal farkındalık projesinin hikâyesini, amacını ve yargısız anonim soru kutumuzu incele.
+                      </p>
+                    </div>
+                    <button
+                      onClick={() => handleTabChange('about')}
+                      className="self-start inline-flex items-center gap-1.5 text-xs sm:text-sm font-bold text-[#7A1E2B] hover:text-[#C04A4A] cursor-pointer"
+                    >
+                      <span>Projeyi Tanı</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                </div>
               </div>
             </section>
+
+            {/* 9. Social Media Section (Before Footer) */}
+            <SocialMediaSection />
           </div>
         )}
 
-        {/* Tab 2: HIV ve Cinsel Sağlık */}
+        {/* Tab 2: HIV ve AIDS */}
         {activeTab === 'hiv-health' && <HivHealthPage />}
 
-        {/* Tab 3: Uzmanlarla Konuşuyoruz */}
+        {/* Tab 3: Dünden Bugüne */}
+        {activeTab === 'timeline' && <TimelineSection mode="full" />}
+
+        {/* Tab 4: Uzmanlarla Konuşuyoruz */}
         {activeTab === 'experts' && (
           <ExpertsPage
             selectedExpertSlug={selectedExpertSlug}
@@ -179,16 +295,27 @@ export default function App() {
           />
         )}
 
-        {/* Tab 4: Hikâyeler */}
+        {/* Tab 5: Basılı Yayınlarımız */}
+        {activeTab === 'publications' && <PublicationsSection mode="full" />}
+
+        {/* Tab 6: Hikâyeler */}
         {activeTab === 'stories' && <StoriesPage />}
 
-        {/* Tab 5: Korunma ve Test */}
+        {/* Tab 7: Korunma ve Test */}
         {activeTab === 'prevention-test' && <PreventionTestPage />}
 
-        {/* Tab 6: Blog */}
+        {/* Tab 8: Blog */}
         {activeTab === 'blog' && <BlogPage />}
 
-        {/* Tab 7: Hakkımızda */}
+        {/* Tab 9: Haberler */}
+        {activeTab === 'news' && (
+          <NewsPage
+            selectedNewsSlug={selectedNewsSlug}
+            onNewsSlugChange={handleNewsSlugChange}
+          />
+        )}
+
+        {/* Tab 10: Hakkımızda */}
         {activeTab === 'about' && <AboutPage />}
       </main>
 

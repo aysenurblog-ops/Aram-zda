@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { EXPERT_INTERVIEWS, ExpertInterview } from '../data/contentData';
-import { Play, Clock, Sparkles, CheckCircle2, Search, ArrowRight } from 'lucide-react';
+import { Play, Clock, Sparkles, CheckCircle2, Search, ArrowRight, FileText, User } from 'lucide-react';
 import { ExpertDetailPage } from './ExpertDetailPage';
+import { WrittenInterviewPage } from './WrittenInterviewPage';
 
 interface ExpertsPageProps {
   selectedExpertSlug?: string | null;
@@ -21,6 +22,8 @@ export const ExpertsPage: React.FC<ExpertsPageProps> = ({
     return null;
   });
 
+  const [writtenMode, setWrittenMode] = useState(false);
+
   useEffect(() => {
     if (selectedExpertSlug !== undefined) {
       if (selectedExpertSlug === null) {
@@ -29,27 +32,64 @@ export const ExpertsPage: React.FC<ExpertsPageProps> = ({
         const found = EXPERT_INTERVIEWS.find((e) => e.slug === selectedExpertSlug) || null;
         setActiveExpert(found);
       }
+      setWrittenMode(false);
     }
   }, [selectedExpertSlug]);
 
   const handleOpenExpert = (expert: ExpertInterview) => {
     setActiveExpert(expert);
+    setWrittenMode(false);
     onExpertSlugChange?.(expert.slug);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleCloseExpert = () => {
     setActiveExpert(null);
+    setWrittenMode(false);
     onExpertSlugChange?.(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   if (activeExpert) {
+    const hasWrittenInterview = Boolean(
+      activeExpert.writtenInterview && activeExpert.writtenInterview.questions.length > 0
+    );
+
+    if (
+      activeExpert.format === 'written' ||
+      activeExpert.id === 'exp-pelin-irkoren' ||
+      (writtenMode && hasWrittenInterview)
+    ) {
+      return (
+        <WrittenInterviewPage
+          expert={activeExpert}
+          onBack={handleCloseExpert}
+          onSwitchToVideo={
+            activeExpert.format !== 'written' &&
+            activeExpert.id !== 'exp-pelin-irkoren' &&
+            activeExpert.youtubeUrl
+              ? () => {
+                  setWrittenMode(false);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+              : undefined
+          }
+        />
+      );
+    }
     return (
       <ExpertDetailPage
         expert={activeExpert}
         onBack={handleCloseExpert}
         onSelectExpert={handleOpenExpert}
+        onOpenWrittenInterview={
+          hasWrittenInterview
+            ? () => {
+                setWrittenMode(true);
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+              }
+            : undefined
+        }
       />
     );
   }
@@ -140,8 +180,10 @@ export const ExpertsPage: React.FC<ExpertsPageProps> = ({
         {/* Interview Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {filteredInterviews.map((interview) => {
+            const isWritten = interview.format === 'written';
             const hasPlayableExampleVideo = interview.isExample;
             const hasRealYoutube = Boolean(interview.youtubeUrl && interview.youtubeUrl.trim().length > 0);
+            const hasCover = Boolean(interview.coverImage && interview.coverImage.trim().length > 0);
 
             return (
               <article
@@ -158,14 +200,54 @@ export const ExpertsPage: React.FC<ExpertsPageProps> = ({
                 className="bg-white rounded-3xl overflow-hidden border border-[#E7B0B3]/60 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#7A1E2B]"
               >
                 {/* Cover Photo Frame */}
-                <div className="relative aspect-video overflow-hidden bg-neutral-900">
-                  <img
-                    src={interview.coverImage}
-                    alt={`${interview.name} — ${interview.title}`}
-                    referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover object-[50%_20%] group-hover:scale-105 transition-transform duration-700"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/15" />
+                <div className="relative aspect-video overflow-hidden bg-[#F6E9E9] group/cover">
+                  {hasCover ? (
+                    <>
+                      <img
+                        src={interview.coverImage}
+                        alt={`${interview.name} — ${interview.title}`}
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover object-[50%_20%] group-hover/cover:scale-105 transition-transform duration-700"
+                      />
+                      {interview.id === 'exp-pelin-irkoren' ? (
+                        <div className="absolute inset-0 bg-black/35 opacity-0 group-hover/cover:opacity-100 group-focus-visible:opacity-100 transition-opacity duration-300 ease-out pointer-events-none" />
+                      ) : (
+                        <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-black/15" />
+                      )}
+                    </>
+                  ) : (
+                    <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-[#F6E9E9] via-[#F2E6E6] to-[#E7B0B3]/45">
+                      <div className="w-14 h-14 rounded-2xl bg-white border border-[#E7B0B3] flex items-center justify-center text-[#7A1E2B] mb-2.5 shadow-2xs">
+                        {isWritten ? <FileText className="w-6 h-6" /> : <User className="w-6 h-6" />}
+                      </div>
+                      <p className="text-xs font-bold text-[#7A1E2B]">
+                        {isWritten ? 'Yazılı Röportaj' : 'Uzman Profili'}
+                      </p>
+                      <p className="text-[11px] text-[#241418]/60 mt-0.5">
+                        Orijinal fotoğraf eklendiğinde burada görüntülenecektir.
+                      </p>
+                    </div>
+                  )}
+
+                  {/* Format Badge */}
+                  {!interview.isExample && (
+                    <div
+                      className={`absolute top-4 left-4 text-[11px] font-bold px-2.5 py-1 rounded-md flex items-center gap-1.5 shadow-sm ${
+                        isWritten
+                          ? 'bg-[#F08A5D] text-white'
+                          : 'bg-[#7A1E2B] text-white'
+                      }`}
+                    >
+                      {isWritten ? <FileText className="w-3.5 h-3.5" /> : <Play className="w-3 h-3 fill-current" />}
+                      <span>
+                        {isWritten
+                          ? 'Yazılı Röportaj'
+                          : interview.writtenInterview?.questions.length
+                            ? 'Video ve Yazılı Röportaj'
+                            : 'Video Röportaj'}
+                      </span>
+                    </div>
+                  )}
 
                   {/* Duration Badge (only if duration exists) */}
                   {interview.duration && (
@@ -183,10 +265,14 @@ export const ExpertsPage: React.FC<ExpertsPageProps> = ({
                   )}
 
                   {/* Play indicator only when video is actually present/simulated */}
-                  {(hasPlayableExampleVideo || hasRealYoutube) && (
+                  {!isWritten && (hasPlayableExampleVideo || hasRealYoutube) && (
                     <div
                       aria-hidden="true"
-                      className="absolute inset-0 m-auto w-14 h-14 rounded-full bg-[#7A1E2B] text-white flex items-center justify-center shadow-2xl group-hover:scale-110 group-hover:bg-[#C04A4A] transition-all"
+                      className={
+                        interview.id === 'exp-pelin-irkoren'
+                          ? 'absolute inset-0 m-auto w-14 h-14 rounded-full bg-[#7A1E2B] text-white flex items-center justify-center shadow-2xl opacity-0 scale-95 group-hover/cover:opacity-100 group-hover/cover:scale-100 group-focus-visible:opacity-100 group-focus-visible:scale-100 transition-all duration-300 ease-out pointer-events-none'
+                          : 'absolute inset-0 m-auto w-14 h-14 rounded-full bg-[#7A1E2B] text-white flex items-center justify-center shadow-2xl group-hover:scale-110 group-hover:bg-[#C04A4A] transition-all'
+                      }
                     >
                       <Play className="w-6 h-6 fill-current ml-1" />
                     </div>
@@ -230,20 +316,32 @@ export const ExpertsPage: React.FC<ExpertsPageProps> = ({
                   {/* Expert Info & Detail Link */}
                   <div className="pt-5 border-t border-[#E7B0B3]/40 flex flex-wrap items-center justify-between gap-4">
                     <div className="flex items-center gap-3 min-w-0">
-                      <img
-                        src={interview.coverImage}
-                        alt={interview.name}
-                        referrerPolicy="no-referrer"
-                        className="w-11 h-11 rounded-full object-cover object-top border border-[#E7B0B3] shrink-0"
-                      />
+                      {hasCover ? (
+                        <img
+                          src={interview.coverImage}
+                          alt={interview.name}
+                          referrerPolicy="no-referrer"
+                          className="w-11 h-11 rounded-full object-cover object-top border border-[#E7B0B3] shrink-0"
+                        />
+                      ) : (
+                        <div className="w-11 h-11 rounded-full bg-[#F6E9E9] border border-[#E7B0B3] flex items-center justify-center text-[#7A1E2B] shrink-0">
+                          <User className="w-5 h-5" />
+                        </div>
+                      )}
                       <div className="min-w-0">
                         <p className="text-sm font-bold text-[#7A1E2B] truncate">{interview.name}</p>
                         <p className="text-[11px] text-[#241418]/65 truncate">{interview.title}</p>
                       </div>
                     </div>
 
-                    <span className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#7A1E2B] group-hover:bg-[#C04A4A] text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0">
-                      <span>Röportaj ve İçerikleri İncele</span>
+                    <span
+                      className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                        isWritten
+                          ? 'bg-[#C04A4A] group-hover:bg-[#7A1E2B]'
+                          : 'bg-[#7A1E2B] group-hover:bg-[#C04A4A]'
+                      }`}
+                    >
+                      <span>{isWritten ? 'Röportajın Tamamını Oku' : 'Röportaj ve İçerikleri İncele'}</span>
                       <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
                     </span>
                   </div>

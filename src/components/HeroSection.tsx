@@ -40,7 +40,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
             {/* Main Headline */}
             <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl text-[#7A1E2B] leading-[1.08] tracking-tight text-balance">
-              Bazı şeyler aramızda <span className="text-[#C04A4A] italic underline decoration-[#F08A5D]/60 decoration-wavy decoration-2">kalmamalı.</span>
+              Bazı şeyler aramızda <span className="text-[#C04A4A] italic">kalmamalı.</span>
             </h1>
 
             {/* Description */}

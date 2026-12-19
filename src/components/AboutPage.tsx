@@ -95,7 +95,7 @@ export const AboutPage: React.FC = () => {
               <div className="p-5 rounded-2xl bg-[#F6E9E9] border border-[#E7B0B3]/60 flex flex-col sm:flex-row sm:items-center gap-4">
                 <div className="bg-white/90 px-3.5 py-2.5 rounded-xl border border-white shadow-xs shrink-0 self-start sm:self-center">
                   <img
-                    src="/assets/aistudio/logo_33e4b1e4.png"
+                    src="/assets/aistudio/aramizda-logo_96889d44.png"
                     alt="ARAMIZDA Logo"
                     className="h-8 w-auto object-contain"
                   />

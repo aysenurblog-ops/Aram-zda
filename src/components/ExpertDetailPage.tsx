@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ExpertInterview, EXPERT_INTERVIEWS } from '../data/contentData';
 import {
   ArrowLeft,
@@ -21,16 +21,20 @@ interface ExpertDetailPageProps {
   expert: ExpertInterview;
   onBack: () => void;
   onSelectExpert: (expert: ExpertInterview) => void;
+  onOpenWrittenInterview?: () => void;
 }
 
 export const ExpertDetailPage: React.FC<ExpertDetailPageProps> = ({
   expert,
   onBack,
   onSelectExpert,
+  onOpenWrittenInterview,
 }) => {
+  const videoSectionRef = useRef<HTMLDivElement>(null);
   const [copiedLink, setCopiedLink] = useState(false);
   const [portraitError, setPortraitError] = useState(false);
   const [videoThumbError, setVideoThumbError] = useState(false);
+  const [showYoutubeEmbed, setShowYoutubeEmbed] = useState(false);
 
   const canNativeShare =
     typeof navigator !== 'undefined' && typeof navigator.share === 'function';
@@ -38,6 +42,7 @@ export const ExpertDetailPage: React.FC<ExpertDetailPageProps> = ({
   useEffect(() => {
     setPortraitError(false);
     setVideoThumbError(false);
+    setShowYoutubeEmbed(false);
   }, [expert.id]);
 
   // Dynamic SEO & Open Graph meta tag synchronization
@@ -140,6 +145,15 @@ export const ExpertDetailPage: React.FC<ExpertDetailPageProps> = ({
     expert.coverImage && expert.coverImage.trim().length > 0 && !portraitError
   );
   const hasYoutubeUrl = Boolean(expert.youtubeUrl && expert.youtubeUrl.trim().length > 0);
+  const hasYoutubeEmbed = Boolean(
+    expert.youtubeEmbedUrl && expert.youtubeEmbedUrl.trim().length > 0
+  );
+  const isWrittenInterview = expert.format === 'written';
+  const hasWrittenInterview = Boolean(
+    expert.writtenInterview &&
+      expert.writtenInterview.questions.length > 0 &&
+      onOpenWrittenInterview
+  );
   const videoThumb = expert.youtubeThumbnail || expert.coverImage;
   const hasVideoThumb = Boolean(videoThumb && videoThumb.trim().length > 0 && !videoThumbError);
 
@@ -180,7 +194,10 @@ export const ExpertDetailPage: React.FC<ExpertDetailPageProps> = ({
                       <User className="w-7 h-7" />
                     </div>
                     <p className="text-xs font-semibold text-[#7A1E2B]">
-                      Uzman Fotoğrafı Alanı
+                      Orijinal Fotoğraf Alanı
+                    </p>
+                    <p className="text-[11px] text-[#241418]/60 mt-1 max-w-[200px]">
+                      Uzman fotoğrafı yüklendiğinde bu alanda yer alacaktır.
                     </p>
                   </div>
                 )}
@@ -191,20 +208,28 @@ export const ExpertDetailPage: React.FC<ExpertDetailPageProps> = ({
             <div className="lg:col-span-7 flex flex-col items-start">
               {/* Unboxed Category Metadata */}
               <div className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#C04A4A] mb-3">
-                <span>{expert.contentType || 'Uzman Röportajı'}</span>
-                <span aria-hidden="true" className="text-[#241418]/30">·</span>
-                <span className="text-[#7A1E2B]">{expert.categoryLabel}</span>
-                {expert.isExample && (
+                {isWrittenInterview ? (
+                  <span className="font-['Montserrat',sans-serif] text-[#7A1E2B]">
+                    Uzmanlarla Konuşuyoruz <span className="text-[#C04A4A] mx-1">/</span> Yazılı Röportaj
+                  </span>
+                ) : (
                   <>
+                    <span>{expert.contentType || 'Uzman Röportajı'}</span>
                     <span aria-hidden="true" className="text-[#241418]/30">·</span>
-                    <span className="text-amber-800">Örnek içerik</span>
+                    <span className="text-[#7A1E2B]">{expert.categoryLabel}</span>
+                    {expert.isExample && (
+                      <>
+                        <span aria-hidden="true" className="text-[#241418]/30">·</span>
+                        <span className="text-amber-800">Örnek içerik</span>
+                      </>
+                    )}
                   </>
                 )}
               </div>
 
               {/* Name & Optional Academic Title / Specialty / Optional Institution */}
-              <div className="mb-5">
-                <p className="font-heading font-bold text-xl sm:text-2xl text-[#241418]">
+              <div className={`mb-5 ${isWrittenInterview ? "font-['Montserrat',sans-serif]" : ""}`}>
+                <p className="font-bold text-xl sm:text-2xl text-[#241418]">
                   {expert.academicTitle ? `${expert.academicTitle} ${expert.name}` : expert.name}
                 </p>
                 <p className="text-sm sm:text-base text-[#7A1E2B] font-semibold mt-0.5">
@@ -218,12 +243,22 @@ export const ExpertDetailPage: React.FC<ExpertDetailPageProps> = ({
               </div>
 
               {/* Interview Subject Headline */}
-              <h1 className="font-display text-3xl sm:text-4xl lg:text-[42px] text-[#7A1E2B] leading-[1.12] tracking-tight text-balance mb-4">
+              <h1
+                className={`${
+                  isWrittenInterview
+                    ? "font-['Montserrat',sans-serif] font-extrabold text-3xl sm:text-4xl lg:text-[44px]"
+                    : "font-display text-3xl sm:text-4xl lg:text-[42px]"
+                } text-[#7A1E2B] leading-[1.12] tracking-tight text-balance mb-4`}
+              >
                 {expert.interviewTitle}
               </h1>
 
               {/* Short Intro */}
-              <p className="text-base sm:text-lg text-[#241418]/85 leading-relaxed mb-6">
+              <p
+                className={`${
+                  isWrittenInterview ? "font-['Montserrat',sans-serif]" : ""
+                } text-base sm:text-lg text-[#241418]/85 leading-relaxed mb-6`}
+              >
                 {expert.summary}
               </p>
 
@@ -282,82 +317,281 @@ export const ExpertDetailPage: React.FC<ExpertDetailPageProps> = ({
           </div>
         </header>
 
-        {/* 3. YouTube Röportaj Videosu — "Röportajın Tamamını İzle" (16:9) */}
-        <section aria-label="Röportajın Tamamını İzle" className="mb-14 sm:mb-16">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-wider text-[#C04A4A]">
-                Video Röportaj
-              </p>
-              <h2 className="font-display text-2xl sm:text-3xl text-[#7A1E2B] mt-1">
-                Röportajın Tamamını İzle
-              </h2>
+        {/* 3. YouTube Röportaj Videosu (Sadece Video Röportaj formatında gösterilir) */}
+        {!isWrittenInterview && (
+          <section aria-label="Röportajın Tamamını İzle" className="mb-14 sm:mb-16">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-[#C04A4A]">
+                  Video Röportaj
+                </p>
+                <h2 className="font-display text-2xl sm:text-3xl text-[#7A1E2B] mt-1">
+                  Röportajın Tamamını İzle
+                </h2>
+              </div>
+              <div className="flex flex-wrap items-center gap-3">
+                {expert.duration && (
+                  <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#241418]/70">
+                    <Clock className="w-3.5 h-3.5 text-[#C04A4A]" />
+                    <span>{expert.duration}</span>
+                  </span>
+                )}
+                {hasYoutubeUrl && (
+                  <a
+                    href={expert.youtubeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#7A1E2B] hover:bg-[#C04A4A] text-white text-xs font-semibold transition-colors whitespace-nowrap"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                    <span>YouTube'da İzle</span>
+                  </a>
+                )}
+              </div>
             </div>
-            {expert.duration && (
-              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#241418]/70">
-                <Clock className="w-3.5 h-3.5 text-[#C04A4A]" />
-                <span>{expert.duration}</span>
-              </span>
-            )}
-          </div>
 
-          {hasYoutubeUrl ? (
-            <a
-              href={expert.youtubeUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="block group relative aspect-video w-full rounded-3xl overflow-hidden border border-[#E7B0B3] bg-[#241418]"
-            >
-              {hasVideoThumb ? (
-                <img
-                  src={videoThumb}
-                  alt={`${expert.name} — ${expert.interviewTitle}`}
-                  referrerPolicy="no-referrer"
-                  onError={() => setVideoThumbError(true)}
-                  className="w-full h-full object-cover object-[50%_20%] opacity-90 group-hover:scale-[1.02] transition-transform duration-500"
-                />
+            {hasYoutubeEmbed ? (
+              <div ref={videoSectionRef} className="space-y-3">
+                <div className="relative aspect-video w-full rounded-3xl overflow-hidden border border-[#E7B0B3] bg-[#241418] shadow-md">
+                  {showYoutubeEmbed ? (
+                    <iframe
+                      src={`${expert.youtubeEmbedUrl}?autoplay=1&rel=0`}
+                      title={`${expert.name} — ${expert.interviewTitle}`}
+                      className="w-full h-full border-0"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      allowFullScreen
+                    />
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setShowYoutubeEmbed(true)}
+                      className="w-full h-full relative group cursor-pointer text-left"
+                      aria-label="Videoyu site içinde oynat"
+                    >
+                      {hasVideoThumb ? (
+                        <img
+                          src={videoThumb}
+                          alt={`${expert.name} — ${expert.interviewTitle}`}
+                          referrerPolicy="no-referrer"
+                          onError={() => setVideoThumbError(true)}
+                          className="w-full h-full object-cover object-[50%_20%] opacity-90 group-hover:scale-[1.02] transition-transform duration-500"
+                        />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center text-white">
+                          <Video className="w-12 h-12 text-[#F08A5D]" />
+                        </div>
+                      )}
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-black/15" />
+                      <div className="absolute inset-0 flex flex-col items-center justify-center gap-3">
+                        <span className="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#7A1E2B] group-hover:bg-[#C04A4A] text-white flex items-center justify-center shadow-2xl transition-transform group-hover:scale-105">
+                          <Play className="w-7 h-7 sm:w-8 sm:h-8 fill-current ml-1" />
+                        </span>
+                        <span className="px-3.5 py-1 rounded-full bg-black/60 backdrop-blur-sm text-white text-xs font-semibold">
+                          Videoyu Burada İzle
+                        </span>
+                      </div>
+                      <div className="absolute bottom-4 left-5 right-5 flex items-center justify-between text-white text-xs sm:text-sm font-medium">
+                        <span className="truncate">{expert.interviewTitle}</span>
+                      </div>
+                    </button>
+                  )}
+                </div>
+
+                {/* Accessible Fallback Notice */}
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#241418]/65 px-1">
+                  <span>
+                    Video oynatıcısı tarayıcı veya ağ kısıtlaması nedeniyle açılmazsa doğrudan YouTube üzerinden izleyebilirsiniz.
+                  </span>
+                  {hasYoutubeUrl && (
+                    <a
+                      href={expert.youtubeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="font-bold text-[#7A1E2B] hover:text-[#C04A4A] underline underline-offset-4 whitespace-nowrap"
+                    >
+                      YouTube'da Aç →
+                    </a>
+                  )}
+                </div>
+              </div>
+            ) : hasYoutubeUrl ? (
+              <a
+                href={expert.youtubeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="block group relative aspect-video w-full rounded-3xl overflow-hidden border border-[#E7B0B3] bg-[#241418]"
+              >
+                {hasVideoThumb ? (
+                  <img
+                    src={videoThumb}
+                    alt={`${expert.name} — ${expert.interviewTitle}`}
+                    referrerPolicy="no-referrer"
+                    onError={() => setVideoThumbError(true)}
+                    className="w-full h-full object-cover object-[50%_20%] opacity-90 group-hover:scale-[1.02] transition-transform duration-500"
+                  />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center text-white">
+                    <Video className="w-12 h-12 text-[#F08A5D]" />
+                  </div>
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <span className="w-16 h-16 rounded-full bg-[#7A1E2B] group-hover:bg-[#C04A4A] text-white flex items-center justify-center transition-transform group-hover:scale-105">
+                    <Play className="w-7 h-7 fill-current ml-1" />
+                  </span>
+                </div>
+                <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between text-white text-xs sm:text-sm font-semibold">
+                  <span>YouTube'da İzle</span>
+                  <ExternalLink className="w-4 h-4" />
+                </div>
+              </a>
+            ) : (
+              <div className="relative aspect-video w-full rounded-3xl overflow-hidden border border-[#E7B0B3]/80 bg-[#241418]">
+                {hasVideoThumb && (
+                  <img
+                    src={videoThumb}
+                    alt={`${expert.name} röportaj video alanı`}
+                    referrerPolicy="no-referrer"
+                    onError={() => setVideoThumbError(true)}
+                    className="w-full h-full object-cover object-[50%_20%] opacity-35"
+                  />
+                )}
+                <div className="absolute inset-0 bg-gradient-to-t from-[#241418]/95 via-[#241418]/75 to-[#241418]/65 flex flex-col items-center justify-center p-6 sm:p-10 text-center text-[#F2F0EC]">
+                  <div className="w-12 h-12 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-[#F08A5D] mb-3">
+                    <Video className="w-5 h-5" />
+                  </div>
+                  <p className="font-heading font-bold text-base sm:text-lg text-white">
+                    YouTube Röportaj Videosu Hazırlanıyor
+                  </p>
+                  <p className="text-xs sm:text-sm text-[#F2F0EC]/75 mt-1.5 max-w-lg leading-relaxed">
+                    Röportaj videosu YouTube kanalımızda yayınlandığında izleme bağlantısı burada aktif olacaktır.
+                  </p>
+                </div>
+              </div>
+            )}
+
+            {/* Watch / Read Dual Action Options (when written interview is also available) */}
+            {hasWrittenInterview && (
+              <div className="mt-6 rounded-2xl bg-white border border-[#E7B0B3]/80 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs font-['Montserrat',sans-serif]">
+                <div className="min-w-0">
+                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#C04A4A]">
+                    İki Farklı Formatta İncele
+                  </p>
+                  <p className="text-xs sm:text-sm text-[#241418]/80 mt-0.5 leading-relaxed">
+                    Bu röportajı video olarak izleyebilir veya {expert.writtenInterview!.questions.length} soruluk kapsamlı yazılı röportaj olarak okuyabilirsiniz.
+                  </p>
+                </div>
+                <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 shrink-0">
+                  {hasYoutubeEmbed ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setShowYoutubeEmbed(true);
+                        videoSectionRef.current?.scrollIntoView({
+                          behavior: 'smooth',
+                          block: 'center',
+                        });
+                      }}
+                      className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#7A1E2B] hover:bg-[#C04A4A] text-white text-xs sm:text-sm font-bold transition-colors cursor-pointer whitespace-nowrap"
+                    >
+                      <Play className="w-4 h-4 fill-current" />
+                      <span>Röportajı İzle</span>
+                    </button>
+                  ) : hasYoutubeUrl ? (
+                    <a
+                      href={expert.youtubeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#7A1E2B] hover:bg-[#C04A4A] text-white text-xs sm:text-sm font-bold transition-colors whitespace-nowrap"
+                    >
+                      <Play className="w-4 h-4 fill-current" />
+                      <span>Röportajı İzle</span>
+                    </a>
+                  ) : null}
+                  <button
+                    type="button"
+                    onClick={onOpenWrittenInterview}
+                    className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#F6E9E9] hover:bg-[#E7B0B3]/70 border border-[#7A1E2B]/30 text-[#7A1E2B] text-xs sm:text-sm font-bold transition-colors cursor-pointer whitespace-nowrap"
+                  >
+                    <FileText className="w-4 h-4" />
+                    <span>Röportajı Oku</span>
+                  </button>
+                </div>
+              </div>
+            )}
+          </section>
+        )}
+
+        {/* 3b. Yazılı Röportaj (Soru-Cevap Editoryal Dergi Formatı) */}
+        {isWrittenInterview && expert.writtenInterview && (
+          <section
+            aria-label="Yazılı Röportaj"
+            className="mb-16 pt-10 border-t border-[#E7B0B3]/60 font-['Montserrat',sans-serif]"
+          >
+            <div className="max-w-[72ch] mx-auto">
+              <div className="mb-12">
+                <p className="text-xs font-bold uppercase tracking-widest text-[#C04A4A] mb-2">
+                  Uzmanlarla Konuşuyoruz / Yazılı Röportaj
+                </p>
+                <h2 className="font-extrabold text-2xl sm:text-4xl text-[#7A1E2B] leading-tight mb-4">
+                  {expert.interviewTitle}
+                </h2>
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 py-3 border-y border-[#E7B0B3]/60 text-xs sm:text-sm text-[#241418]/75 mb-5">
+                  <span className="font-bold text-[#7A1E2B]">{expert.name}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{expert.title}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>ARAMIZDA Söyleşi</span>
+                </div>
+                {expert.writtenInterview.introNote && (
+                  <p className="text-base sm:text-lg text-[#241418]/85 leading-relaxed font-medium">
+                    {expert.writtenInterview.introNote}
+                  </p>
+                )}
+              </div>
+
+              {expert.writtenInterview.questions.length > 0 ? (
+                <div className="space-y-12">
+                  {expert.writtenInterview.questions.map((qa) => (
+                    <article
+                      key={qa.questionNumber}
+                      className="space-y-4 pb-10 border-b border-[#E7B0B3]/50 last:border-b-0"
+                    >
+                      <p className="text-[11px] font-bold uppercase tracking-widest text-[#C04A4A]">
+                        Soru {String(qa.questionNumber).padStart(2, '0')}
+                      </p>
+                      <h3 className="font-bold text-xl sm:text-2xl text-[#7A1E2B] leading-snug">
+                        {qa.question}
+                      </h3>
+                      <div className="text-[15.5px] sm:text-[17px] text-[#241418]/90 leading-[1.9] whitespace-pre-line font-normal">
+                        {qa.answer}
+                      </div>
+                      {qa.pullQuote && (
+                        <blockquote className="my-8 py-8 px-6 sm:px-10 border-y border-[#C04A4A]/45 bg-[#F6E9E9]/75 text-center rounded-2xl">
+                          <p className="font-bold text-lg sm:text-2xl text-[#7A1E2B] leading-snug text-balance">
+                            “{qa.pullQuote}”
+                          </p>
+                        </blockquote>
+                      )}
+                    </article>
+                  ))}
+                </div>
               ) : (
-                <div className="w-full h-full flex items-center justify-center text-white">
-                  <Video className="w-12 h-12 text-[#F08A5D]" />
+                <div className="rounded-3xl bg-white border border-[#E7B0B3]/80 p-8 sm:p-10 text-center space-y-3 shadow-xs">
+                  <div className="w-12 h-12 mx-auto rounded-2xl bg-[#F6E9E9] border border-[#E7B0B3] flex items-center justify-center text-[#7A1E2B]">
+                    <FileText className="w-5 h-5" />
+                  </div>
+                  <h3 className="font-bold text-lg text-[#7A1E2B]">
+                    Röportaj Soruları ve Yanıtları Bekleniyor
+                  </h3>
+                  <p className="text-sm text-[#241418]/75 max-w-lg mx-auto leading-relaxed">
+                    {expert.writtenInterview.awaitingAssetsNote}
+                  </p>
                 </div>
               )}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent" />
-              <div className="absolute inset-0 flex items-center justify-center">
-                <span className="w-16 h-16 rounded-full bg-[#7A1E2B] group-hover:bg-[#C04A4A] text-white flex items-center justify-center transition-transform group-hover:scale-105">
-                  <Play className="w-7 h-7 fill-current ml-1" />
-                </span>
-              </div>
-              <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between text-white text-xs sm:text-sm font-semibold">
-                <span>YouTube Kanalında İzle</span>
-                <ExternalLink className="w-4 h-4" />
-              </div>
-            </a>
-          ) : (
-            /* Video bağlantısı henüz eklenmediyse sahte bağlantı veya çalışmayan oynatma butonu gösterilmez */
-            <div className="relative aspect-video w-full rounded-3xl overflow-hidden border border-[#E7B0B3]/80 bg-[#241418]">
-              {hasVideoThumb && (
-                <img
-                  src={videoThumb}
-                  alt={`${expert.name} röportaj video alanı`}
-                  referrerPolicy="no-referrer"
-                  onError={() => setVideoThumbError(true)}
-                  className="w-full h-full object-cover object-[50%_20%] opacity-35"
-                />
-              )}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#241418]/95 via-[#241418]/75 to-[#241418]/65 flex flex-col items-center justify-center p-6 sm:p-10 text-center text-[#F2F0EC]">
-                <div className="w-12 h-12 rounded-2xl bg-white/10 border border-white/20 flex items-center justify-center text-[#F08A5D] mb-3">
-                  <Video className="w-5 h-5" />
-                </div>
-                <p className="font-heading font-bold text-base sm:text-lg text-white">
-                  YouTube Röportaj Videosu Hazırlanıyor
-                </p>
-                <p className="text-xs sm:text-sm text-[#F2F0EC]/75 mt-1.5 max-w-lg leading-relaxed">
-                  Röportaj videosu YouTube kanalımızda yayınlandığında izleme bağlantısı burada aktif olacaktır.
-                </p>
-              </div>
             </div>
-          )}
-        </section>
+          </section>
+        )}
 
         {/* 4. Röportajdan Hazırlanan Editoryal Makale ("Röportajdan Notlar") */}
         {expert.articles && expert.articles.length > 0 ? (
@@ -619,17 +853,30 @@ export const ExpertDetailPage: React.FC<ExpertDetailPageProps> = ({
                   className="bg-white rounded-2xl overflow-hidden border border-[#E7B0B3]/60 hover:border-[#7A1E2B]/50 transition-all cursor-pointer flex flex-col justify-between group"
                 >
                   <div>
-                    <div className="aspect-[16/10] w-full bg-[#F6E9E9] overflow-hidden">
-                      <img
-                        src={item.coverImage}
-                        alt={item.name}
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover object-[50%_20%] group-hover:scale-105 transition-transform duration-500"
-                      />
+                    <div className="aspect-[16/10] w-full bg-[#F6E9E9] overflow-hidden flex items-center justify-center">
+                      {item.coverImage ? (
+                        <img
+                          src={item.coverImage}
+                          alt={item.name}
+                          referrerPolicy="no-referrer"
+                          className="w-full h-full object-cover object-[50%_20%] group-hover:scale-105 transition-transform duration-500"
+                        />
+                      ) : (
+                        <div className="flex flex-col items-center justify-center text-[#7A1E2B]/70 gap-1.5">
+                          {item.format === 'written' ? (
+                            <FileText className="w-7 h-7" />
+                          ) : (
+                            <User className="w-7 h-7" />
+                          )}
+                          <span className="text-[10px] font-bold uppercase tracking-wider">
+                            {item.format === 'written' ? 'Yazılı Röportaj' : 'Uzman'}
+                          </span>
+                        </div>
+                      )}
                     </div>
                     <div className="p-5 pb-3">
                       <p className="text-[10px] font-bold uppercase tracking-wider text-[#C04A4A] mb-1">
-                        {item.categoryLabel}
+                        {item.contentType || item.categoryLabel}
                       </p>
                       <h3 className="font-heading font-bold text-base text-[#7A1E2B] leading-snug">
                         {item.name}
